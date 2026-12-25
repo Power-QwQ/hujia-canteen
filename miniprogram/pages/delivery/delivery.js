@@ -332,6 +332,8 @@ Page({
         mapTitle: selected ? '实时配送地图' : '园区取餐地图',
         mapLegendRider: Boolean(selected && selected.status === 'delivering'),
         mapCanNavigate: Boolean(selected && selected.spot && pointIsValid(selected.spot)),
+        // 把本单从后厨到取餐点的直线距离同步到页面数据，供“距后厨约”一栏显示。
+        distanceText: selected && selected.distanceText ? selected.distanceText : '',
         spotAddressCopy: selected && selected.spot ? selected.spot.name + ' ' + selected.spot.address : '',
       });
     } catch (error) {

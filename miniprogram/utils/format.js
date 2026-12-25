@@ -46,9 +46,13 @@ function formatTime(value) {
   return pad2(date.getHours()) + ':' + pad2(date.getMinutes());
 }
 
-/** 带星期的日期标签：12月25日 周五 */
+/**
+ * 带星期的日期标签：12月25日 周五。
+ * 不传参数时默认取当前时间（首页和员工工作台的“今天”标签会这样用）；
+ * 传入无效内容时仍返回“—”，方便页面直接展示占位符。
+ */
 function formatDateWithWeek(value) {
-  const date = toDate(value);
+  const date = value ? toDate(value) : new Date();
   if (!date) return '—';
   return date.getMonth() + 1 + '月' + date.getDate() + '日 ' + WEEKDAYS[date.getDay()];
 }

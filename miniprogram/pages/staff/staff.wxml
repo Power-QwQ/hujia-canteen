@@ -15,7 +15,11 @@
       </view>
       <view class="login-hero-body">
         <view class="login-eyebrow">HUJIA STAFF · 员工通道</view>
-        <view class="login-title serif">工号登录，<text class="login-title-gold">开始今天的工作。</text></view>
+        <!-- 标题固定分成两行：第一行白色引子，第二行暖金色点题，避免窄屏把“作。”挤成孤字 -->
+        <view class="login-title serif">
+          <view>工号登录，</view>
+          <view class="login-title-gold">开始今天的工作。</view>
+        </view>
         <view class="login-sub">打卡考勤 · 接单备餐 · 配送送达 · 订单确认</view>
       </view>
       <view class="login-seal serif">员</view>
@@ -141,7 +145,6 @@
         <view class="work-role-row">
           <text class="work-role-badge">{{roleLabel}}</text>
           <text class="work-no">{{staffNoLabel}}</text>
-          <text class="work-title" wx:if="{{staff.title}}">{{staff.title}}</text>
         </view>
         <view class="work-date">{{attendanceDateLabel || todayLabel}}</view>
       </view>

@@ -359,13 +359,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 72rpx;
+  /* 角色名 2～4 个字不等，用略宽的方徽章并禁止折行，保证“后厨主管”不溢出。 */
+  width: 92rpx;
   height: 72rpx;
   border-radius: 20rpx;
   background: #6B4A24;
   color: #FBE9CB;
-  font-size: 24rpx;
+  font-size: 22rpx;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .demo-info {
