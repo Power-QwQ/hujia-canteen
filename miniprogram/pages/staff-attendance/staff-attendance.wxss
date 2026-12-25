@@ -1,0 +1,662 @@
+/*
+ * 员工考勤打卡页样式
+ * 深墨色头部模拟“工牌/时钟”的沉稳感，暖白卡片承载考勤信息；
+ * 朱砂红圆形按钮是整页的操作重点，完成后变为灰米色明确表示不可再点。
+ */
+
+.at-page {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+  background: #F6F0E6;
+  box-sizing: border-box;
+}
+
+/* ---------------- 深色头部与实时时钟 ---------------- */
+
+.at-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 30rpx 36rpx 112rpx;
+  border-bottom-left-radius: 48rpx;
+  border-bottom-right-radius: 48rpx;
+  background: linear-gradient(155deg, #241A12 0%, #2B2118 55%, #3A2A1D 100%);
+  box-sizing: border-box;
+}
+
+.at-hero-ring {
+  position: absolute;
+  top: -120rpx;
+  right: -110rpx;
+  width: 400rpx;
+  height: 400rpx;
+  border-radius: 50%;
+  border: 2rpx solid rgba(232, 184, 118, 0.14);
+  box-sizing: border-box;
+}
+
+.at-hero-ring::after {
+  content: '';
+  position: absolute;
+  top: 46rpx;
+  left: 46rpx;
+  right: 46rpx;
+  bottom: 46rpx;
+  border-radius: 50%;
+  border: 2rpx solid rgba(232, 184, 118, 0.1);
+}
+
+.at-hero-deco {
+  position: absolute;
+  right: -16rpx;
+  bottom: 8rpx;
+  color: rgba(216, 164, 95, 0.06);
+  font-size: 300rpx;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.at-hero-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.at-hero-copy {
+  flex: 1;
+  min-width: 0;
+  padding-right: 16rpx;
+}
+
+.at-kicker {
+  display: block;
+  color: #D8A45F;
+  font-size: 19rpx;
+  font-weight: 600;
+  letter-spacing: 3rpx;
+}
+
+.at-hello {
+  display: block;
+  margin-top: 12rpx;
+  color: #FFF4E2;
+  font-size: 36rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  line-height: 1.4;
+}
+
+.at-role-chip {
+  flex: none;
+  margin-top: 4rpx;
+  padding: 10rpx 20rpx;
+  border-radius: 28rpx;
+  border: 1rpx solid rgba(255, 244, 226, 0.16);
+  background: rgba(255, 244, 226, 0.08);
+  color: #F1D9B5;
+  font-size: 20rpx;
+  white-space: nowrap;
+}
+
+.at-role-no {
+  color: rgba(241, 217, 181, 0.72);
+  letter-spacing: 1rpx;
+}
+
+.at-clock-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: 34rpx;
+}
+
+.at-clock-main {
+  display: flex;
+  align-items: baseline;
+}
+
+.at-clock {
+  color: #FFF7EA;
+  font-size: 118rpx;
+  font-weight: 300;
+  letter-spacing: 2rpx;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.at-clock-sec {
+  margin-left: 12rpx;
+  color: #D8A45F;
+  font-size: 34rpx;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.at-date {
+  margin-bottom: 12rpx;
+  color: rgba(255, 244, 226, 0.64);
+  font-size: 23rpx;
+  letter-spacing: 1rpx;
+}
+
+/* ---------------- 内容区域 ---------------- */
+
+.at-body {
+  position: relative;
+  z-index: 2;
+  margin-top: -66rpx;
+  padding: 0 28rpx;
+}
+
+.at-today-card,
+.at-summary,
+.at-records {
+  border-radius: 34rpx;
+  border: 1rpx solid rgba(90, 60, 30, 0.05);
+  background: #FFFDF9;
+  box-shadow: 0 14rpx 40rpx rgba(50, 30, 12, 0.1);
+}
+
+.at-today-card {
+  padding: 32rpx 30rpx;
+}
+
+.at-today-head {
+  display: flex;
+  align-items: center;
+}
+
+.at-state-dot {
+  flex: none;
+  width: 14rpx;
+  height: 14rpx;
+  margin-right: 12rpx;
+  border-radius: 50%;
+}
+
+.at-dot-in { background: #C58A2A; box-shadow: 0 0 0 6rpx rgba(197, 138, 42, 0.14); }
+.at-dot-out { background: #3F8A5B; box-shadow: 0 0 0 6rpx rgba(63, 138, 91, 0.14); }
+.at-dot-done { background: #2B2118; box-shadow: 0 0 0 6rpx rgba(43, 33, 24, 0.12); }
+
+.at-state-title {
+  flex: 1;
+  min-width: 0;
+  color: #2B2118;
+  font-size: 33rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+  line-height: 1.4;
+}
+
+.at-state-badge {
+  flex: none;
+  margin-left: 14rpx;
+  padding: 6rpx 18rpx;
+  border-radius: 24rpx;
+  font-size: 20rpx;
+  letter-spacing: 1rpx;
+}
+
+.at-badge-in { background: #FBEFD9; color: #A36B19; }
+.at-badge-out { background: #E4F2E8; color: #2F7450; }
+.at-badge-done { background: #EFE7DA; color: #6B5A48; }
+
+.at-state-desc {
+  display: block;
+  margin-top: 14rpx;
+  color: #88735E;
+  font-size: 23rpx;
+  line-height: 1.65;
+}
+
+.at-today-grid {
+  display: flex;
+  margin-top: 24rpx;
+  padding: 24rpx 0;
+  border-radius: 24rpx;
+  background: #F8F2E9;
+}
+
+.at-cell {
+  flex: 1;
+  min-width: 0;
+  padding: 0 8rpx;
+  text-align: center;
+}
+
+.at-cell + .at-cell {
+  border-left: 1rpx solid #EDE1D2;
+}
+
+.at-cell-label {
+  display: block;
+  color: #9A8872;
+  font-size: 20rpx;
+  letter-spacing: 1rpx;
+}
+
+.at-cell-value {
+  display: block;
+  margin-top: 8rpx;
+  color: #2B2118;
+  font-size: 31rpx;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.at-cell-accent {
+  color: #B5431E;
+  font-size: 28rpx;
+}
+
+/* 圆形打卡按钮：外层淡红光圈 + 朱砂渐变 */
+.at-punch-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 34rpx;
+  padding-top: 30rpx;
+  border-top: 1rpx dashed #EBDFD0;
+}
+
+.at-punch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 232rpx;
+  height: 232rpx;
+  border-radius: 50%;
+  background: linear-gradient(150deg, #D2582C 0%, #B43B18 100%);
+  color: #FFF9F0;
+  box-shadow: 0 0 0 14rpx #F9E4D6, 0 18rpx 36rpx rgba(180, 59, 24, 0.26);
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+.at-punch-hover {
+  transform: scale(0.96);
+  opacity: 0.9;
+}
+
+.at-punch-busy {
+  opacity: 0.6;
+}
+
+.at-punch-done {
+  background: linear-gradient(150deg, #D8CAB8 0%, #C2B09A 100%);
+  box-shadow: 0 0 0 14rpx #F3ECE1, 0 12rpx 24rpx rgba(90, 70, 45, 0.1);
+  color: #6B5A48;
+}
+
+.at-punch-kicker {
+  font-size: 18rpx;
+  font-weight: 600;
+  letter-spacing: 3rpx;
+  opacity: 0.8;
+  line-height: 1.3;
+}
+
+.at-punch-main {
+  margin-top: 8rpx;
+  font-size: 38rpx;
+  font-weight: 700;
+  letter-spacing: 3rpx;
+  line-height: 1.3;
+}
+
+.at-punch-hint {
+  margin-top: 28rpx;
+  padding: 0 16rpx;
+  color: #8D7A64;
+  font-size: 22rpx;
+  line-height: 1.55;
+  text-align: center;
+}
+
+/* ---------------- 加载骨架与错误 ---------------- */
+
+.at-skeleton-card {
+  padding: 40rpx 32rpx;
+}
+
+.at-sk-bar {
+  height: 26rpx;
+  margin-bottom: 22rpx;
+  border-radius: 13rpx;
+  background: #EFE4D4;
+  animation: atSkeletonPulse 1.2s ease-in-out infinite;
+}
+
+.at-sk-short { width: 42%; }
+.at-sk-wide { width: 88%; height: 36rpx; }
+
+.at-sk-grid {
+  display: flex;
+  margin: 28rpx 0 10rpx;
+}
+
+.at-sk-cell {
+  flex: 1;
+  height: 112rpx;
+  margin-right: 16rpx;
+  border-radius: 20rpx;
+  background: #F1E8DB;
+  animation: atSkeletonPulse 1.2s ease-in-out infinite;
+}
+
+.at-sk-cell:last-child { margin-right: 0; }
+
+.at-sk-circle {
+  width: 200rpx;
+  height: 200rpx;
+  margin: 40rpx auto 8rpx;
+  border-radius: 50%;
+  background: #F1E8DB;
+  animation: atSkeletonPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes atSkeletonPulse {
+  0% { opacity: 0.45; }
+  50% { opacity: 1; }
+  100% { opacity: 0.45; }
+}
+
+.at-error-card {
+  padding: 64rpx 44rpx;
+  text-align: center;
+}
+
+.at-error-glyph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100rpx;
+  height: 100rpx;
+  margin: 0 auto 22rpx;
+  border-radius: 50%;
+  background: #FBE8DC;
+  color: #B5431E;
+  font-size: 44rpx;
+  font-weight: 700;
+}
+
+.at-error-title {
+  display: block;
+  color: #2B2118;
+  font-size: 31rpx;
+  font-weight: 600;
+}
+
+.at-error-text {
+  display: block;
+  margin-top: 14rpx;
+  color: #8D7A64;
+  font-size: 23rpx;
+  line-height: 1.65;
+}
+
+.at-retry-btn {
+  display: inline-block;
+  margin-top: 30rpx;
+  padding: 18rpx 48rpx;
+  border-radius: 44rpx;
+  background: #C4481F;
+  color: #FFF8EE;
+  font-size: 24rpx;
+  letter-spacing: 1rpx;
+}
+
+/* ---------------- 考勤汇总 ---------------- */
+
+.at-summary,
+.at-records {
+  margin-top: 24rpx;
+  padding: 30rpx 28rpx;
+}
+
+.at-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.at-section-title {
+  color: #2B2118;
+  font-size: 34rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+}
+
+.at-section-sub {
+  color: #A3907B;
+  font-size: 21rpx;
+  letter-spacing: 1rpx;
+}
+
+.at-summary-grid {
+  display: flex;
+  margin-top: 26rpx;
+}
+
+.at-sum-item {
+  flex: 1;
+  min-width: 0;
+  padding: 4rpx 8rpx;
+  text-align: center;
+}
+
+.at-sum-item + .at-sum-item {
+  border-left: 1rpx solid #EFE4D5;
+}
+
+.at-sum-value-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+}
+
+.at-sum-num {
+  color: #2B2118;
+  font-size: 46rpx;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -1rpx;
+}
+
+.at-sum-highlight .at-sum-num {
+  color: #B5431E;
+}
+
+.at-sum-unit {
+  margin-left: 6rpx;
+  color: #8A7863;
+  font-size: 20rpx;
+}
+
+.at-sum-label {
+  display: block;
+  margin-top: 8rpx;
+  color: #8D7A64;
+  font-size: 21rpx;
+  letter-spacing: 1rpx;
+}
+
+.at-summary-note {
+  display: block;
+  margin-top: 24rpx;
+  padding-top: 18rpx;
+  border-top: 1rpx solid #F0E5D6;
+  color: #A3907B;
+  font-size: 20rpx;
+  line-height: 1.6;
+}
+
+/* ---------------- 打卡记录 ---------------- */
+
+.at-records-empty {
+  padding: 40rpx 20rpx 24rpx;
+  text-align: center;
+}
+
+.at-records-empty-glyph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96rpx;
+  height: 96rpx;
+  margin: 0 auto 20rpx;
+  border-radius: 50%;
+  background: #F3EADC;
+  color: #8A5A2A;
+  font-size: 42rpx;
+  font-weight: 700;
+}
+
+.at-records-empty-title {
+  display: block;
+  color: #2B2118;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.at-records-empty-text {
+  display: block;
+  margin-top: 12rpx;
+  color: #8D7A64;
+  font-size: 22rpx;
+  line-height: 1.65;
+}
+
+.at-record {
+  padding: 26rpx 0 24rpx;
+  border-bottom: 1rpx solid #F1E7DA;
+}
+
+.at-record:last-child {
+  padding-bottom: 6rpx;
+  border-bottom: none;
+}
+
+.at-record-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.at-record-date {
+  display: flex;
+  align-items: baseline;
+  flex: 1;
+  min-width: 0;
+}
+
+.at-record-day {
+  color: #2B2118;
+  font-size: 27rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+}
+
+.at-record-today .at-record-day {
+  color: #B5431E;
+}
+
+.at-record-week {
+  margin-left: 12rpx;
+  color: #A3907B;
+  font-size: 21rpx;
+}
+
+.at-record-duration {
+  flex: none;
+  margin-left: 14rpx;
+  color: #8D7A64;
+  font-size: 22rpx;
+  white-space: nowrap;
+}
+
+.at-record-duration-live {
+  color: #3F8A5B;
+}
+
+.at-record-times {
+  display: flex;
+  align-items: center;
+  margin-top: 16rpx;
+}
+
+.at-time-pill {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  padding: 14rpx 16rpx;
+  border-radius: 18rpx;
+  background: #F8F2E9;
+  box-sizing: border-box;
+}
+
+.at-mini-dot {
+  flex: none;
+  width: 10rpx;
+  height: 10rpx;
+  margin-right: 10rpx;
+  border-radius: 50%;
+}
+
+.at-mini-in { background: #C58A2A; }
+.at-mini-out { background: #3F8A5B; }
+.at-mini-wait { background: #C9BBA9; }
+
+.at-time-val {
+  color: #2B2118;
+  font-size: 28rpx;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.at-time-wait {
+  color: #A89885;
+  font-weight: 400;
+  font-size: 25rpx;
+}
+
+.at-time-cap {
+  margin-left: 8rpx;
+  color: #9A8872;
+  font-size: 19rpx;
+  white-space: nowrap;
+}
+
+.at-time-arrow {
+  flex: none;
+  margin: 0 12rpx;
+  color: #C5B6A4;
+  font-size: 24rpx;
+}
+
+/* ---------------- 页脚 ---------------- */
+
+.at-footnote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 28rpx 10rpx 10rpx;
+  color: #A89783;
+  font-size: 20rpx;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.at-footnote-link {
+  margin-left: 14rpx;
+  padding: 4rpx 0 4rpx 14rpx;
+  border-left: 1rpx solid #D9CAB8;
+  color: #B5431E;
+}

@@ -1,0 +1,228 @@
+<!--
+  订单详情页
+  自上而下：下单成功提示 → 状态主卡 → 五步进度 → 取餐点与骑手 → 菜品与金额 → 订单信息 → 订单动态 → 底部操作栏。
+-->
+<view class="detail-page">
+  <!-- 首次加载 -->
+  <view class="state-wrap" wx:if="{{loading}}">
+    <view class="card state-card">
+      <view class="loading-box">
+        <image class="loading-logo" src="/assets/brand/logo.png" mode="aspectFit" />
+        <text class="loading-text">正在查询订单进度…</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载失败 -->
+  <view class="state-wrap" wx:elif="{{errorText}}">
+    <view class="card state-card">
+      <view class="error-box">
+        <view class="error-glyph serif">单</view>
+        <text class="error-title">没有找到这张订单</text>
+        <text class="error-desc">{{errorText}}</text>
+        <view class="btn btn-primary error-action" bindtap="retry">重新加载</view>
+        <view class="error-link" bindtap="goMenu">返回菜单</view>
+      </view>
+    </view>
+  </view>
+
+  <block wx:else>
+    <!-- 刚下单成功的提示条 -->
+    <view class="placed-tip" wx:if="{{showPlacedTip}}">
+      <view class="placed-tip-check">✓</view>
+      <text>下单成功，后厨已经收到您的订单啦</text>
+    </view>
+
+    <!-- 状态主卡 -->
+    <view class="status-hero">
+      <view class="status-orbit status-orbit-one"></view>
+      <view class="status-orbit status-orbit-two"></view>
+      <view class="status-top">
+        <view class="status-seal serif">{{order.statusGlyph}}</view>
+        <view class="status-copy">
+          <text class="status-kicker">{{order.orderNo}}</text>
+          <text class="status-headline serif">{{order.statusHeadline}}</text>
+          <text class="status-subline">{{order.statusSubline}}</text>
+        </view>
+      </view>
+
+      <!-- 进行中：预计时间 -->
+      <view class="status-eta" wx:if="{{showEta}}">
+        <view class="eta-main">
+          <text class="eta-label">预计还需</text>
+          <text class="eta-num">{{order.etaMinutesSafe}}</text>
+          <text class="eta-unit">分钟</text>
+        </view>
+        <view class="eta-side">
+          <text wx:if="{{order.etaClockText}}">预计 {{order.etaClockText}} 送达</text>
+          <text wx:else>时间以骑手实际送达为准</text>
+          <text class="eta-chip">实时估算</text>
+        </view>
+      </view>
+
+      <!-- 已送达：提醒取餐后确认 -->
+      <view class="delivered-reminder" wx:elif="{{showDeliveredReminder}}">
+        <view class="delivered-reminder-glyph serif">取</view>
+        <text class="delivered-reminder-text">餐品已送到取餐点，取餐后请点击底部“确认用餐完成”。</text>
+      </view>
+    </view>
+
+    <!-- 五步进度条（已取消的订单不展示） -->
+    <view class="card panel steps-card" wx:if="{{showProgress}}">
+      <view class="steps">
+        <view class="step step-{{item.state}}" wx:for="{{order.progress}}" wx:key="key">
+          <view class="step-track">
+            <view class="step-line" wx:if="{{index < order.progress.length - 1}}"></view>
+            <view class="step-dot">
+              <text class="step-check" wx:if="{{item.state === 'done'}}">✓</text>
+            </view>
+          </view>
+          <text class="step-label">{{item.label}}</text>
+          <text class="step-time">{{item.timeText}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 取餐点与联系人 -->
+    <view class="card panel">
+      <view class="panel-head">
+        <text class="panel-title serif">送到这里</text>
+        <text class="panel-link" bindtap="goDelivery">查看配送位置 ›</text>
+      </view>
+      <view class="spot-block">
+        <view class="spot-icon serif">点</view>
+        <view class="spot-copy">
+          <text class="spot-name">{{order.spot.name}}</text>
+          <text class="spot-address">{{order.spot.address}}</text>
+        </view>
+      </view>
+      <view class="contact-divider"></view>
+      <view class="info-line">
+        <text class="info-label">取餐人</text>
+        <text class="info-value">{{order.contactName}} · {{order.contactPhone}}</text>
+      </view>
+
+      <!-- 骑手信息 -->
+      <view class="rider-card" wx:if="{{order.rider}}">
+        <view class="rider-avatar serif">{{order.rider.avatarText || '骑'}}</view>
+        <view class="rider-info">
+          <text class="rider-name">{{order.rider.name}}<text class="rider-role"> · 配送员</text></text>
+          <text class="rider-phone" wx:if="{{order.rider.phone}}">{{order.rider.phone}}</text>
+          <text class="rider-phone" wx:else>正在赶往取餐点</text>
+        </view>
+        <view class="rider-call" wx:if="{{showRider}}" bindtap="callRider">打电话</view>
+      </view>
+
+      <!-- 备注 -->
+      <view class="remark-box" wx:if="{{order.remark}}">
+        <text class="remark-label">备注</text>
+        <text class="remark-text">{{order.remark}}</text>
+      </view>
+    </view>
+
+    <!-- 菜品与金额 -->
+    <view class="card panel">
+      <view class="panel-head">
+        <text class="panel-title serif">这一餐</text>
+        <text class="panel-note">共 {{order.itemCount}} 份</text>
+      </view>
+      <view class="order-item" wx:for="{{order.items}}" wx:key="id">
+        <image class="order-item-img" src="{{item.image}}" mode="aspectFill" />
+        <view class="order-item-info">
+          <text class="order-item-name">{{item.dishName}}</text>
+          <text class="order-item-meta">{{item.unitPriceText}} × {{item.quantity}}</text>
+        </view>
+        <text class="order-item-subtotal">{{item.subtotalText}}</text>
+      </view>
+      <view class="fee-line">
+        <text>菜品小计</text>
+        <text>{{order.itemsTotalText}}</text>
+      </view>
+      <view class="fee-line">
+        <text>配送费</text>
+        <text>{{order.deliveryFeeText}}</text>
+      </view>
+      <view class="fee-line fee-strong">
+        <text>到点应付</text>
+        <text class="fee-strong-price">{{order.totalText}}</text>
+      </view>
+      <view class="pay-strip">
+        <view class="pay-glyph serif">付</view>
+        <view class="pay-copy">
+          <text class="pay-title">{{order.paymentLabel}}</text>
+          <text class="pay-desc">取餐时请按订单金额线下结算，小程序不会在线扣款。</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 订单信息 -->
+    <view class="card panel">
+      <view class="panel-head">
+        <text class="panel-title serif">订单信息</text>
+      </view>
+      <view class="meta-line">
+        <text class="info-label">订单编号</text>
+        <view class="meta-right">
+          <text class="meta-value meta-no">{{order.orderNo}}</text>
+          <text class="copy-btn" bindtap="copyOrderNo">复制</text>
+        </view>
+      </view>
+      <view class="meta-line">
+        <text class="info-label">下单时间</text>
+        <text class="meta-value">{{order.placedText}}</text>
+      </view>
+      <view class="meta-line">
+        <text class="info-label">支付方式</text>
+        <text class="meta-value">{{order.paymentLabel}}</text>
+      </view>
+    </view>
+
+    <!-- 订单动态时间线 -->
+    <view class="card panel" wx:if="{{order.events.length}}">
+      <view class="panel-head">
+        <text class="panel-title serif">订单动态</text>
+        <text class="panel-note">每一步都看得见</text>
+      </view>
+      <view class="timeline">
+        <view class="timeline-item" wx:for="{{order.events}}" wx:key="viewKey" wx:for-item="event">
+          <view class="timeline-mark-col">
+            <view class="timeline-mark tl-{{event.tone}} serif">{{event.glyph}}</view>
+            <view class="timeline-line" wx:if="{{!event.isLatest}}"></view>
+          </view>
+          <view class="timeline-body {{event.isLatest ? 'timeline-latest' : ''}}">
+            <view class="timeline-top">
+              <text class="timeline-title">{{event.title}}</text>
+              <text class="timeline-time">{{event.timeText}}</text>
+            </view>
+            <text class="timeline-detail">{{event.detail}}</text>
+            <text class="timeline-actor" wx:if="{{event.actorName}}">{{event.actorName}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="detail-bottom-space"></view>
+
+    <!-- 底部固定操作栏 -->
+    <view class="action-bar">
+      <!-- 已送达：最重要的事是确认用餐完成 -->
+      <block wx:if="{{order.canComplete}}">
+        <view class="action-btn action-main {{acting ? 'btn-disabled' : ''}}" bindtap="completeOrder">
+          {{acting ? '正在确认…' : '确认用餐完成'}}
+        </view>
+      </block>
+
+      <!-- 进行中：可取消的只有待接单订单 -->
+      <block wx:elif="{{order.isActive}}">
+        <view class="action-btn action-ghost" wx:if="{{order.canCancel}}" bindtap="cancelOrder">取消订单</view>
+        <view class="action-btn action-main" bindtap="goDelivery">查看配送位置</view>
+      </block>
+
+      <!-- 已结束：再来一单 / 查看历史 -->
+      <block wx:else>
+        <view class="action-btn action-ghost" bindtap="goHistory">全部订单</view>
+        <view class="action-btn action-main" bindtap="reorder">再来一单</view>
+      </block>
+    </view>
+  </block>
+</view>

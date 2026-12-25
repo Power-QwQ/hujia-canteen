@@ -1,0 +1,240 @@
+<!-- 我的：账户卡 → 当前订单 → 功能入口 → 员工通道 → 底部品牌信息 -->
+<view class="mine-page">
+  <!-- 页头 -->
+  <view class="mine-head">
+    <view class="head-copy">
+      <text class="head-kicker">MY HUJIA</text>
+      <text class="head-title serif">我的</text>
+      <text class="head-sub">账户、订单与设置，都在这里</text>
+    </view>
+    <view class="head-seal serif">我</view>
+  </view>
+
+  <!-- 首次加载 -->
+  <view class="card state-card" wx:if="{{loading}}">
+    <view class="loading-box">
+      <image class="loading-logo" src="/assets/brand/logo.png" mode="aspectFit" />
+      <text class="loading-text">正在整理你的账户…</text>
+    </view>
+  </view>
+
+  <!-- 加载失败 -->
+  <view class="card state-card" wx:elif="{{errorText}}">
+    <view class="error-box">
+      <view class="error-glyph serif">我</view>
+      <text class="error-title">个人中心加载失败</text>
+      <text class="error-desc">{{errorText}}</text>
+      <view class="btn btn-primary error-action" bindtap="retry">重新加载</view>
+    </view>
+  </view>
+
+  <block wx:else>
+    <!-- 账户卡片 -->
+    <view class="member-card fade-up" bindtap="goProfile">
+      <view class="member-orb"></view>
+      <view class="member-orb member-orb-small"></view>
+      <view class="member-top">
+        <view class="member-brand">
+          <image class="member-logo" src="/assets/brand/logo.png" mode="aspectFit" />
+          <text class="member-brand-name serif">胡家食堂</text>
+        </view>
+        <text class="member-tier">HUJIA MEMBER</text>
+      </view>
+
+      <view class="member-main">
+        <view class="member-avatar serif">{{user.avatarText || userInitial}}</view>
+        <view class="member-copy">
+          <text class="member-name serif">{{user.name || '食堂顾客'}}</text>
+          <view class="member-tags">
+            <text class="member-tag">{{user.department || '未填写部门'}}</text>
+            <text class="member-tag">{{loginModeLabel}}</text>
+          </view>
+        </view>
+        <text class="member-edit">编辑资料 ›</text>
+      </view>
+
+      <view class="member-meta">
+        <text class="member-phone">{{phoneText}}</text>
+        <text class="member-no">NO. {{user.id || '—'}}</text>
+      </view>
+
+      <view class="member-stats">
+        <view class="mstat">
+          <text class="mstat-num">{{stats.activeTotal}}</text>
+          <text class="mstat-label">进行中</text>
+        </view>
+        <view class="mstat-line"></view>
+        <view class="mstat">
+          <text class="mstat-num">{{stats.totalOrders}}</text>
+          <text class="mstat-label">累计订单</text>
+        </view>
+        <view class="mstat-line"></view>
+        <view class="mstat">
+          <text class="mstat-num">{{stats.unreadCount}}</text>
+          <text class="mstat-label">未读消息</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 进行中的订单 / 去点餐 -->
+    <view class="active-card" wx:if="{{hasActiveOrder}}" bindtap="goActiveOrder">
+      <view class="active-top">
+        <view class="active-label-row">
+          <view class="active-pulse"></view>
+          <text class="active-label">进行中的订单</text>
+          <text class="active-no">No.{{activeOrder.orderNo}}</text>
+        </view>
+        <text class="active-badge">{{activeOrder.etaBadgeText}}</text>
+      </view>
+      <view class="active-main">
+        <view class="active-glyph serif">{{activeOrder.statusGlyph}}</view>
+        <view class="active-copy">
+          <text class="active-headline">{{activeOrder.statusHeadline}}</text>
+          <text class="active-spot">{{activeOrder.spot.name}} · {{activeOrder.totalText}} · {{activeOrder.statusLabel}}</text>
+        </view>
+        <text class="active-arrow">›</text>
+      </view>
+    </view>
+
+    <view class="order-prompt-card" wx:else>
+      <view class="prompt-copy">
+        <text class="prompt-title serif">今天想吃点什么？</text>
+        <text class="prompt-sub">{{serviceHours || '现炒现做，热乎饭送到岗'}}</text>
+      </view>
+      <view class="prompt-btn" bindtap="goMenu">
+        <text>去点餐</text>
+        <text class="prompt-btn-arrow">→</text>
+      </view>
+    </view>
+
+    <!-- 功能入口 -->
+    <view class="card tools-card">
+      <view class="tool-row" bindtap="goOrders">
+        <view class="tool-icon ti-orange serif">单</view>
+        <view class="tool-copy">
+          <text class="tool-title">我的订单</text>
+          <text class="tool-sub">每一餐的进度与历史记录</text>
+        </view>
+        <text class="tool-arrow">›</text>
+      </view>
+      <view class="tool-divider"></view>
+
+      <view class="tool-row" bindtap="goProfile">
+        <view class="tool-icon ti-gold serif">人</view>
+        <view class="tool-copy">
+          <text class="tool-title">个人资料</text>
+          <text class="tool-sub">昵称、手机号与所在部门</text>
+        </view>
+        <text class="tool-arrow">›</text>
+      </view>
+      <view class="tool-divider"></view>
+
+      <view class="tool-row" bindtap="goMessages">
+        <view class="tool-icon ti-green serif">信</view>
+        <view class="tool-copy">
+          <text class="tool-title">消息与通知</text>
+          <text class="tool-sub">订单动态与食堂公告</text>
+        </view>
+        <text class="tool-badge" wx:if="{{stats.unreadCount > 0}}">{{stats.unreadCount > 99 ? '99+' : stats.unreadCount}}</text>
+        <text class="tool-arrow">›</text>
+      </view>
+      <view class="tool-divider"></view>
+
+      <view class="tool-row" data-type="help" bindtap="openSheet">
+        <view class="tool-icon ti-blue serif">问</view>
+        <view class="tool-copy">
+          <text class="tool-title">帮助与反馈</text>
+          <text class="tool-sub">点餐、取餐、取消订单常见问题</text>
+        </view>
+        <text class="tool-arrow">›</text>
+      </view>
+      <view class="tool-divider"></view>
+
+      <view class="tool-row" data-type="about" bindtap="openSheet">
+        <view class="tool-icon ti-ink serif">胡</view>
+        <view class="tool-copy">
+          <text class="tool-title">关于胡家食堂</text>
+          <text class="tool-sub">我们为工厂食堂供应的每一餐</text>
+        </view>
+        <text class="tool-arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 员工通道（只做引导，不代替员工登录） -->
+    <view class="staff-entry" bindtap="goStaff">
+      <view class="staff-seal serif">员</view>
+      <view class="staff-copy">
+        <text class="staff-title">员工专用通道</text>
+        <text class="staff-sub">上下班打卡 · 接单备餐 · 配送送达</text>
+      </view>
+      <view class="staff-go">
+        <text>员工登录</text>
+        <text class="staff-go-arrow">→</text>
+      </view>
+    </view>
+
+    <!-- 底部品牌信息 -->
+    <view class="mine-foot">
+      <image class="foot-logo" src="/assets/brand/logo.png" mode="aspectFit" />
+      <text class="foot-brand serif">胡家食堂</text>
+      <text class="foot-slogan">现炒现做，热乎饭送到岗</text>
+      <text class="foot-meta">{{serviceHours || '每日 10:30 - 13:30 接单'}}{{version ? ' · v' + version : ''}}</text>
+    </view>
+  </block>
+
+  <!-- 帮助 / 关于 底部弹窗 -->
+  <view class="sheet-mask" wx:if="{{showSheet}}" bindtap="closeSheet" catchtouchmove="noop">
+    <view class="sheet-panel" catchtap="noop">
+      <view class="sheet-handle"></view>
+      <view class="sheet-head">
+        <text class="sheet-title serif">{{sheetType === 'help' ? '帮助与反馈' : '关于胡家食堂'}}</text>
+        <view class="sheet-close" catchtap="closeSheet">×</view>
+      </view>
+
+      <!-- 帮助 -->
+      <scroll-view class="sheet-body" scroll-y="{{true}}" wx:if="{{sheetType === 'help'}}">
+        <view class="faq-item" wx:for="{{faqs}}" wx:key="q">
+          <view class="faq-q-row">
+            <text class="faq-q-mark serif">问</text>
+            <text class="faq-q">{{item.q}}</text>
+          </view>
+          <text class="faq-a">{{item.a}}</text>
+        </view>
+        <view class="sheet-note">没找到答案？请到食堂前台找工作人员，我们会尽快帮你处理。</view>
+        <view class="sheet-bottom-space"></view>
+      </scroll-view>
+
+      <!-- 关于 -->
+      <scroll-view class="sheet-body" scroll-y="{{true}}" wx:if="{{sheetType === 'about'}}">
+        <view class="about-head">
+          <image class="about-logo" src="/assets/brand/logo.png" mode="aspectFit" />
+          <view class="about-head-copy">
+            <text class="about-name serif">胡家食堂</text>
+            <text class="about-en">HUJIA CANTEEN</text>
+          </view>
+        </view>
+        <text class="about-desc">胡家食堂是一家专门为工厂食堂供餐的餐饮服务团队。我们相信，忙碌的工作日里，一顿现炒现做、准时送到的热饭，就是最实在的照顾。</text>
+        <view class="about-facts">
+          <view class="about-fact">
+            <text class="about-fact-label">供应园区</text>
+            <text class="about-fact-value">{{campusName || '胡家食堂合作园区'}}</text>
+          </view>
+          <view class="about-fact">
+            <text class="about-fact-label">服务时间</text>
+            <text class="about-fact-value">{{serviceHours || '每日 10:30 - 13:30 接单'}}</text>
+          </view>
+          <view class="about-fact">
+            <text class="about-fact-label">结算方式</text>
+            <text class="about-fact-value">到点线下结算，小程序不收取在线支付</text>
+          </view>
+          <view class="about-fact">
+            <text class="about-fact-label">当前版本</text>
+            <text class="about-fact-value">{{version ? 'v' + version : 'v1.0.0'}}</text>
+          </view>
+        </view>
+        <view class="about-slogan serif">现炒现做，热乎饭送到岗。</view>
+        <view class="sheet-bottom-space"></view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

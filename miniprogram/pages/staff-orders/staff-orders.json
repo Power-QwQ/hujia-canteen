@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "员工订单",
+  "navigationBarBackgroundColor": "#F6F0E6",
+  "navigationBarTextStyle": "black",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#F6F0E6",
+  "backgroundTextStyle": "dark"
+}

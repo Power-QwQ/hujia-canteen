@@ -1,0 +1,370 @@
+/* 确认订单页：信息分块卡片 + 底部固定提交栏 */
+
+.confirm-page {
+  min-height: 100vh;
+  background: #F8F1E6;
+}
+
+.state-wrap {
+  padding: 40rpx 28rpx;
+}
+
+.state-card {
+  padding: 48rpx 32rpx;
+}
+
+.confirm-content {
+  padding: 24rpx 28rpx 0;
+}
+
+/* ---------- 顶部结算方式提醒 ---------- */
+.notice-strip {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 26rpx;
+  margin-bottom: 24rpx;
+  border-radius: 26rpx;
+  background: #2E241B;
+  box-shadow: 0 14rpx 28rpx rgba(46, 36, 27, 0.18);
+}
+
+.notice-seal {
+  width: 56rpx;
+  height: 56rpx;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 214, 154, 0.16);
+  color: #FFD69A;
+  font-family: "Songti SC", "Noto Serif SC", "SimSun", serif;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.notice-copy {
+  flex: 1;
+  min-width: 0;
+  margin-left: 20rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.notice-title {
+  color: #FFF8EE;
+  font-size: 26rpx;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.notice-desc {
+  margin-top: 4rpx;
+  color: rgba(255, 248, 238, 0.62);
+  font-size: 21rpx;
+  line-height: 1.55;
+}
+
+/* ---------- 信息分块 ---------- */
+.block {
+  padding: 30rpx 28rpx;
+  margin-bottom: 24rpx;
+}
+
+.block-head {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 18rpx;
+}
+
+.block-no {
+  margin-right: 14rpx;
+  color: #C84220;
+  font-size: 22rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+  font-family: "DIN Alternate", "Helvetica Neue", sans-serif;
+}
+
+.block-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #2E241B;
+  line-height: 1.3;
+}
+
+.block-sub {
+  margin-left: auto;
+  padding-left: 16rpx;
+  font-size: 22rpx;
+  color: #9B8B7A;
+}
+
+.block-tip {
+  margin-top: 16rpx;
+  font-size: 21rpx;
+  line-height: 1.65;
+  color: #A0907F;
+}
+
+/* ---------- 取餐点列表 ---------- */
+.spot-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 22rpx;
+  margin-top: 16rpx;
+  border-radius: 24rpx;
+  border: 1rpx solid #EFE3D3;
+  background: #FFFDF9;
+  transition: all 0.15s ease;
+}
+
+.spot-item:first-of-type {
+  margin-top: 0;
+}
+
+.spot-active {
+  border-color: #D4522B;
+  background: #FFF4EA;
+  box-shadow: 0 8rpx 18rpx rgba(196, 65, 31, 0.08);
+}
+
+.spot-radio {
+  width: 36rpx;
+  height: 36rpx;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2rpx solid #D8C8B5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spot-active .spot-radio {
+  border-color: #D4522B;
+}
+
+.spot-radio-dot {
+  width: 18rpx;
+  height: 18rpx;
+  border-radius: 50%;
+  background: #D4522B;
+}
+
+.spot-copy {
+  flex: 1;
+  min-width: 0;
+  margin-left: 20rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.spot-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2E241B;
+  line-height: 1.4;
+}
+
+.spot-address {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  line-height: 1.5;
+  color: #94826F;
+}
+
+.spot-check {
+  flex-shrink: 0;
+  margin-left: 14rpx;
+  font-size: 21rpx;
+  font-weight: 600;
+  color: #B44422;
+}
+
+/* ---------- 表单 ---------- */
+.form-row {
+  display: flex;
+  align-items: center;
+  min-height: 96rpx;
+  border-bottom: 1rpx solid #F1E6D8;
+}
+
+.form-label {
+  width: 130rpx;
+  flex-shrink: 0;
+  font-size: 26rpx;
+  color: #6E5C4A;
+}
+
+.form-input {
+  flex: 1;
+  min-width: 0;
+  height: 88rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #2E241B;
+  text-align: right;
+}
+
+.form-placeholder {
+  color: #C0B2A2;
+  font-weight: 400;
+  font-size: 26rpx;
+}
+
+/* ---------- 菜品明细 ---------- */
+.item-row {
+  display: flex;
+  align-items: center;
+  padding: 14rpx 0;
+}
+
+.item-img {
+  width: 96rpx;
+  height: 96rpx;
+  flex-shrink: 0;
+  border-radius: 20rpx;
+  background: #EFE3D3;
+}
+
+.item-info {
+  flex: 1;
+  min-width: 0;
+  margin-left: 18rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.item-name {
+  font-size: 27rpx;
+  font-weight: 600;
+  color: #2E241B;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item-unit {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #9B8B7A;
+}
+
+.item-subtotal {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2E241B;
+}
+
+.fee-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12rpx;
+  font-size: 25rpx;
+  color: #75624F;
+}
+
+.fee-total {
+  margin-top: 18rpx;
+  padding-top: 18rpx;
+  border-top: 1rpx dashed #E7D7C4;
+  align-items: baseline;
+}
+
+.fee-total-label {
+  font-size: 27rpx;
+  font-weight: 600;
+  color: #2E241B;
+}
+
+.fee-total-num {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #C84220;
+  line-height: 1.1;
+  font-family: "DIN Alternate", "Helvetica Neue", "PingFang SC", sans-serif;
+}
+
+/* ---------- 备注 ---------- */
+.remark-input {
+  width: 100%;
+  min-height: 120rpx;
+  padding: 20rpx 22rpx;
+  border-radius: 20rpx;
+  background: #FBF4EA;
+  font-size: 27rpx;
+  line-height: 1.6;
+  color: #2E241B;
+}
+
+.remark-count {
+  margin-top: 10rpx;
+  text-align: right;
+  font-size: 21rpx;
+  color: #B4A594;
+}
+
+.limit-warning {
+  padding: 20rpx 24rpx;
+  margin-bottom: 24rpx;
+  border-radius: 20rpx;
+  background: #FFF1DC;
+  border: 1rpx solid #F0D8B6;
+  color: #8A531E;
+  font-size: 23rpx;
+  line-height: 1.65;
+}
+
+.safe-gap {
+  height: 190rpx;
+}
+
+/* ---------- 底部提交栏 ---------- */
+.submit-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  padding: 20rpx 28rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  background: #FFFCF7;
+  border-top: 1rpx solid #F0E3D2;
+  box-shadow: 0 -10rpx 28rpx rgba(91, 58, 29, 0.06);
+}
+
+.submit-total {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  margin-right: 24rpx;
+}
+
+.submit-label {
+  font-size: 21rpx;
+  color: #9B8B7A;
+  line-height: 1.3;
+}
+
+.submit-price {
+  margin-top: 4rpx;
+  font-size: 44rpx;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #C84220;
+  font-family: "DIN Alternate", "Helvetica Neue", "PingFang SC", sans-serif;
+}
+
+.submit-btn {
+  flex: 1;
+  height: 92rpx;
+  border-radius: 46rpx;
+  font-size: 31rpx;
+  letter-spacing: 2rpx;
+}

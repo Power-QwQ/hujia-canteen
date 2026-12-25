@@ -1,0 +1,213 @@
+<!-- 配送进度：园区/订单地图 → 状态与倒计时 → 取餐点与骑手信息 -->
+<view class="delivery-page">
+  <!-- 页头 -->
+  <view class="delivery-head">
+    <view class="head-copy">
+      <text class="head-kicker">LIVE DELIVERY</text>
+      <text class="head-title serif">配送进度</text>
+      <text class="head-sub">{{campusName ? campusName + ' · ' : ''}}{{hasOrders ? '热乎饭正在路上' : '每一餐，都准时送到岗'}}</text>
+    </view>
+    <view class="head-seal serif">达</view>
+  </view>
+
+  <!-- 首次加载 -->
+  <view class="card state-card" wx:if="{{loading}}">
+    <view class="loading-box">
+      <image class="loading-logo" src="/assets/brand/logo.png" mode="aspectFit" />
+      <text class="loading-text">正在确认配送位置…</text>
+    </view>
+  </view>
+
+  <!-- 加载失败 -->
+  <view class="card state-card" wx:elif="{{errorText}}">
+    <view class="error-box">
+      <view class="error-glyph serif">达</view>
+      <text class="error-title">配送进度加载失败</text>
+      <text class="error-desc">{{errorText}}</text>
+      <view class="btn btn-primary error-action" bindtap="retry">重新加载</view>
+    </view>
+  </view>
+
+  <block wx:else>
+    <!-- 地图卡片 -->
+    <view class="map-card" wx:if="{{mapReady}}">
+      <view class="map-frame">
+        <map
+          id="deliveryMap"
+          class="delivery-map"
+          latitude="{{map.lat}}"
+          longitude="{{map.lng}}"
+          scale="{{map.scale}}"
+          markers="{{map.markers}}"
+          polyline="{{map.polyline}}"
+          include-points="{{map.includePoints}}"
+          show-location="{{false}}"
+          enable-zoom="{{true}}"
+          enable-scroll="{{true}}"
+          bindmarkertap="onMarkerTap"
+        ></map>
+        <view class="map-chip">
+          <view class="map-chip-dot"></view>
+          <text>{{mapTitle}}</text>
+        </view>
+      </view>
+      <view class="map-legend">
+        <view class="legend-item">
+          <view class="legend-dot legend-kitchen"></view>
+          <text>后厨</text>
+        </view>
+        <view class="legend-item">
+          <view class="legend-dot legend-dest"></view>
+          <text>取餐点</text>
+        </view>
+        <view class="legend-item" wx:if="{{mapLegendRider}}">
+          <view class="legend-dot legend-rider"></view>
+          <text>骑手（示意）</text>
+        </view>
+        <text class="legend-note">{{mapLegendRider ? '位置为路线示意' : '点击地图标记查看地点'}}</text>
+      </view>
+    </view>
+
+    <!-- 有进行中的订单 -->
+    <block wx:if="{{hasOrders && selectedOrder}}">
+      <!-- 多单切换 -->
+      <scroll-view class="order-switch" scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}" wx:if="{{orders.length > 1}}">
+        <view class="order-switch-row">
+          <view
+            wx:for="{{orders}}"
+            wx:key="id"
+            class="order-chip {{item.id === selectedOrderId ? 'order-chip-active' : ''}}"
+            data-id="{{item.id}}"
+            bindtap="onSelectOrder"
+          >
+            <text class="order-chip-no">No.{{item.orderNo}}</text>
+            <text class="order-chip-status">{{item.statusLabel}}</text>
+          </view>
+        </view>
+      </scroll-view>
+
+      <!-- 进度与 ETA 主卡 -->
+      <view class="status-board">
+        <view class="board-glow"></view>
+        <view class="board-main">
+          <view class="board-status-row">
+            <view class="board-glyph serif">{{selectedOrder.statusGlyph}}</view>
+            <view class="board-status-copy">
+              <text class="board-tag">当前进度 · {{selectedOrder.statusLabel}}</text>
+              <text class="board-headline serif">{{selectedOrder.statusHeadline}}</text>
+            </view>
+          </view>
+          <text class="board-subline">{{selectedOrder.statusSubline}}</text>
+          <view class="board-spot-row" bindtap="viewOrderDetail">
+            <text class="board-spot-label">取餐点</text>
+            <text class="board-spot-name">{{selectedOrder.spot.name}}</text>
+            <text class="board-spot-arrow">详情 ›</text>
+          </view>
+        </view>
+
+        <view class="board-eta">
+          <block wx:if="{{selectedOrder.status === 'delivered'}}">
+            <text class="eta-big eta-big-done">已送达</text>
+            <text class="eta-note">请尽快前往取餐点</text>
+          </block>
+          <block wx:else>
+            <view class="eta-number-row">
+              <text class="eta-big">{{selectedOrder.etaMinutesSafe > 0 ? selectedOrder.etaMinutesSafe : '即将'}}</text>
+              <text class="eta-unit" wx:if="{{selectedOrder.etaMinutesSafe > 0}}">分钟</text>
+            </view>
+            <text class="eta-label">预计还需</text>
+            <text class="eta-note" wx:if="{{selectedOrder.etaClockText}}">约 {{selectedOrder.etaClockText}} 送达</text>
+          </block>
+        </view>
+      </view>
+
+      <!-- 取餐点与骑手信息 -->
+      <view class="card dest-card">
+        <view class="dest-top">
+          <view class="dest-title-wrap">
+            <text class="dest-kicker">PICK-UP LOCATION</text>
+            <text class="dest-title serif">送到哪里</text>
+          </view>
+          <view class="copy-btn" bindtap="copyAddress">复制地址</view>
+        </view>
+
+        <view class="dest-spot">
+          <view class="dest-pin">
+            <view class="dest-pin-core"></view>
+          </view>
+          <view class="dest-spot-copy">
+            <text class="dest-spot-name">{{selectedOrder.spot.name}}</text>
+            <text class="dest-spot-address">{{selectedOrder.spot.address}}</text>
+          </view>
+        </view>
+
+        <view class="dest-facts">
+          <view class="dest-fact">
+            <text class="dest-fact-label">距后厨约</text>
+            <text class="dest-fact-value">{{distanceText || '—'}}</text>
+          </view>
+          <view class="dest-fact-divider"></view>
+          <view class="dest-fact">
+            <text class="dest-fact-label">本单金额</text>
+            <text class="dest-fact-value">{{selectedOrder.totalText}}</text>
+          </view>
+          <view class="dest-fact-divider"></view>
+          <view class="dest-fact">
+            <text class="dest-fact-label">结算方式</text>
+            <text class="dest-fact-value dest-fact-value-small">到点线下</text>
+          </view>
+        </view>
+
+        <!-- 骑手 -->
+        <view class="rider-row" wx:if="{{selectedOrder.rider}}">
+          <view class="rider-avatar serif">{{selectedOrder.riderInitial || '骑'}}</view>
+          <view class="rider-copy">
+            <text class="rider-name">{{selectedOrder.rider.name}} · 配送员</text>
+            <text class="rider-phone">{{selectedOrder.rider.phone || '联系方式暂未登记'}}</text>
+          </view>
+          <view class="rider-call" wx:if="{{selectedOrder.rider.phone}}" bindtap="callRider">
+            <text class="rider-call-glyph">☎</text>
+            <text>联系骑手</text>
+          </view>
+        </view>
+        <view class="rider-wait" wx:elif="{{selectedOrder.status === 'pending' || selectedOrder.status === 'preparing'}}">
+          <view class="rider-wait-icon">骑</view>
+          <text class="rider-wait-text">{{selectedOrder.status === 'pending' ? '后厨接单后会安排骑手，信息会显示在这里' : '后厨备餐完成后，骑手会接单并出发配送'}}</text>
+        </view>
+
+        <!-- 操作按钮 -->
+        <view class="dest-actions">
+          <view class="btn btn-primary dest-nav-btn {{mapCanNavigate ? '' : 'btn-disabled'}}" bindtap="openNavigation">
+            <text>导航到取餐点</text>
+            <text class="btn-arrow">↗</text>
+          </view>
+          <view class="btn btn-ghost dest-detail-btn" bindtap="viewOrderDetail">查看订单</view>
+        </view>
+      </view>
+
+      <view class="delivery-tip">
+        <text class="delivery-tip-dot">·</text>
+        <text>预计送达时间根据订单进度自动估算，实际以骑手到达为准。到点取餐后，请在订单详情确认用餐完成。</text>
+      </view>
+    </block>
+
+    <!-- 没有进行中的订单 -->
+    <block wx:else>
+      <view class="card empty-card">
+        <view class="empty-illustration">
+          <view class="empty-ring"></view>
+          <view class="empty-glyph serif">待</view>
+        </view>
+        <text class="empty-title serif">现在没有配送中的订单</text>
+        <text class="empty-desc">下单之后，这里会显示后厨位置、取餐路线，以及还需要等待的时间。</text>
+        <view class="btn btn-primary empty-action" bindtap="goMenu">
+          <text>去看看今日菜单</text>
+          <text class="btn-arrow">→</text>
+        </view>
+        <text class="empty-hours" wx:if="{{serviceHours}}">{{serviceHours}} · 现炒现做，热乎饭送到岗</text>
+      </view>
+    </block>
+
+    <view class="delivery-bottom-space"></view>
+  </block>
+</view>

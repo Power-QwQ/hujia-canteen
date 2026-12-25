@@ -1,0 +1,173 @@
+<!--
+  员工考勤打卡页
+  页面分四块：深色实时时钟头部 → 今日考勤卡（含打卡按钮）→ 考勤汇总 → 打卡记录。
+  按钮状态由 JS 的 todayState 决定：in 待上班 / out 工作中 / done 今日已完成。
+-->
+<view class="at-page">
+
+  <!-- 深色头部：问候、员工身份与实时时钟 -->
+  <view class="at-hero">
+    <view class="at-hero-ring"></view>
+    <view class="at-hero-deco serif">勤</view>
+    <view class="at-hero-top">
+      <view class="at-hero-copy">
+        <text class="at-kicker">ATTENDANCE · 考勤打卡</text>
+        <text class="at-hello">{{greetingText}}，{{staffName}}</text>
+      </view>
+      <view class="at-role-chip">
+        <text>{{staffRoleLabel}}</text>
+        <text class="at-role-no" wx:if="{{employeeNo}}"> · {{employeeNo}}</text>
+      </view>
+    </view>
+    <view class="at-clock-row">
+      <view class="at-clock-main">
+        <text class="at-clock">{{nowTime}}</text>
+        <text class="at-clock-sec">{{nowSeconds}}</text>
+      </view>
+      <text class="at-date">{{nowDateText}}</text>
+    </view>
+  </view>
+
+  <view class="at-body">
+
+    <!-- 加载中 -->
+    <view class="at-today-card at-skeleton-card" wx:if="{{loading}}">
+      <view class="at-sk-bar at-sk-short"></view>
+      <view class="at-sk-bar at-sk-wide"></view>
+      <view class="at-sk-grid">
+        <view class="at-sk-cell"></view>
+        <view class="at-sk-cell"></view>
+        <view class="at-sk-cell"></view>
+      </view>
+      <view class="at-sk-circle"></view>
+    </view>
+
+    <!-- 加载失败 -->
+    <view class="at-today-card at-error-card" wx:elif="{{loadError}}">
+      <view class="at-error-glyph serif">!</view>
+      <text class="at-error-title">考勤没有加载出来</text>
+      <text class="at-error-text">{{loadError}}</text>
+      <view class="at-retry-btn" bindtap="retryLoad">重新加载</view>
+    </view>
+
+    <block wx:else>
+      <!-- 今日考勤卡 -->
+      <view class="at-today-card">
+        <view class="at-today-head">
+          <view class="at-state-dot at-dot-{{todayState}}"></view>
+          <text class="at-state-title">{{todayStateTitle}}</text>
+          <text class="at-state-badge at-badge-{{todayState}}">{{todayStateBadge}}</text>
+        </view>
+        <text class="at-state-desc">{{todayStateDesc}}</text>
+
+        <!-- 今日三个关键数字：上班时间、下班时间、已工作/今日工时 -->
+        <view class="at-today-grid">
+          <view class="at-cell">
+            <text class="at-cell-label">上班</text>
+            <text class="at-cell-value">{{today ? today.clockInText : '--:--'}}</text>
+          </view>
+          <view class="at-cell">
+            <text class="at-cell-label">下班</text>
+            <text class="at-cell-value">{{today && today.clockOutAt ? today.clockOutText : '--:--'}}</text>
+          </view>
+          <view class="at-cell">
+            <text class="at-cell-label">{{today && today.isWorking ? '已工作' : '今日工时'}}</text>
+            <text class="at-cell-value at-cell-accent">{{today ? (today.isWorking ? today.elapsedText : today.workMinutesText) : '—'}}</text>
+          </view>
+        </view>
+
+        <!-- 打卡按钮：待上班为朱砂红，已完成为灰米色且不可点 -->
+        <view class="at-punch-wrap">
+          <view
+            class="at-punch {{todayState === 'done' ? 'at-punch-done' : ''}} {{clocking ? 'at-punch-busy' : ''}}"
+            hover-class="{{todayState === 'done' ? 'none' : 'at-punch-hover'}}"
+            hover-stay-time="80"
+            bindtap="onPunch"
+          >
+            <text class="at-punch-kicker">{{clocking ? 'PLEASE WAIT' : punchKicker}}</text>
+            <text class="at-punch-main">{{clocking ? '打卡中…' : punchText}}</text>
+          </view>
+          <text class="at-punch-hint">{{punchHint}}</text>
+        </view>
+      </view>
+
+      <!-- 考勤汇总 -->
+      <view class="at-summary">
+        <view class="at-section-head">
+          <text class="at-section-title serif">考勤汇总</text>
+          <text class="at-section-sub">{{monthLabel}}</text>
+        </view>
+        <view class="at-summary-grid">
+          <view class="at-sum-item">
+            <view class="at-sum-value-row">
+              <text class="at-sum-num">{{summary.monthDays}}</text>
+              <text class="at-sum-unit">天</text>
+            </view>
+            <text class="at-sum-label">本月出勤</text>
+          </view>
+          <view class="at-sum-item at-sum-highlight">
+            <view class="at-sum-value-row">
+              <text class="at-sum-num">{{summary.monthHoursText}}</text>
+              <text class="at-sum-unit">小时</text>
+            </view>
+            <text class="at-sum-label">本月工时</text>
+          </view>
+          <view class="at-sum-item">
+            <view class="at-sum-value-row">
+              <text class="at-sum-num">{{summary.totalDays}}</text>
+              <text class="at-sum-unit">天</text>
+            </view>
+            <text class="at-sum-label">累计出勤</text>
+          </view>
+        </view>
+        <text class="at-summary-note">累计工时 {{summary.totalMinutesText}}，汇总按全部历史考勤计算。</text>
+      </view>
+
+      <!-- 打卡记录 -->
+      <view class="at-records">
+        <view class="at-section-head">
+          <text class="at-section-title serif">打卡记录</text>
+          <text class="at-section-sub">最近 {{records.length}} 条</text>
+        </view>
+
+        <view class="at-records-empty" wx:if="{{records.length === 0}}">
+          <view class="at-records-empty-glyph serif">勤</view>
+          <text class="at-records-empty-title">还没有打卡记录</text>
+          <text class="at-records-empty-text">完成第一次上班打卡后，记录就会出现在这里，方便随时核对出勤与工时。</text>
+        </view>
+
+        <view
+          class="at-record {{item.isToday ? 'at-record-today' : ''}}"
+          wx:for="{{records}}"
+          wx:key="id"
+        >
+          <view class="at-record-top">
+            <view class="at-record-date">
+              <text class="at-record-day">{{item.dateLabel}}</text>
+              <text class="at-record-week" wx:if="{{item.subDateLabel}}">{{item.subDateLabel}}</text>
+            </view>
+            <text class="at-record-duration {{item.isWorking ? 'at-record-duration-live' : ''}}">{{item.isWorking ? '已工作 ' + item.elapsedText : '工时 ' + item.workMinutesText}}</text>
+          </view>
+          <view class="at-record-times">
+            <view class="at-time-pill">
+              <view class="at-mini-dot at-mini-in"></view>
+              <text class="at-time-val">{{item.clockInText}}</text>
+              <text class="at-time-cap">上班</text>
+            </view>
+            <text class="at-time-arrow">→</text>
+            <view class="at-time-pill">
+              <view class="at-mini-dot {{item.clockOutAt ? 'at-mini-out' : 'at-mini-wait'}}"></view>
+              <text class="at-time-val {{item.clockOutAt ? '' : 'at-time-wait'}}">{{item.clockOutAt ? item.clockOutText : '未下班'}}</text>
+              <text class="at-time-cap">{{item.clockOutAt ? '下班' : '进行中'}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="at-footnote">
+        <text>打卡时间以服务器北京时间为准 · {{updatedText}} 更新</text>
+        <text class="at-footnote-link" bindtap="manualRefresh">刷新考勤</text>
+      </view>
+    </block>
+  </view>
+</view>

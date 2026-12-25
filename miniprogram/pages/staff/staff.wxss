@@ -1,0 +1,959 @@
+/*
+ * 员工专用页样式
+ * 视觉主线：深墨棕 + 暖金 + 朱砂红，与顾客点餐页的暖白手作风格区分，
+ * 让员工一眼知道“这里不是点餐区”，同时保持同一个品牌家族的感觉。
+ */
+
+.staff-page {
+  min-height: 100vh;
+  background: #F6F0E6;
+  color: #2B2118;
+}
+
+/* ---------------- 登录形态：深色品牌头图 ---------------- */
+
+.login-hero {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 116rpx;
+  background: linear-gradient(155deg, #2A1D13 0%, #3A2819 55%, #56321D 100%);
+  border-bottom-left-radius: 52rpx;
+  border-bottom-right-radius: 52rpx;
+}
+
+.login-nav {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  padding: 0 32rpx;
+  box-sizing: border-box;
+}
+
+.back-pill {
+  padding: 10rpx 24rpx;
+  border-radius: 40rpx;
+  border: 1rpx solid rgba(255, 240, 220, 0.32);
+  background: rgba(255, 246, 232, 0.06);
+  color: #FFE9CD;
+  font-size: 23rpx;
+  letter-spacing: 1rpx;
+}
+
+.login-nav-title {
+  margin-left: 20rpx;
+  color: rgba(255, 240, 220, 0.6);
+  font-size: 24rpx;
+  letter-spacing: 4rpx;
+}
+
+.login-hero-body {
+  position: relative;
+  z-index: 1;
+  padding: 44rpx 44rpx 0;
+}
+
+.login-eyebrow {
+  color: rgba(255, 238, 214, 0.58);
+  font-size: 20rpx;
+  letter-spacing: 4rpx;
+}
+
+.login-title {
+  margin-top: 20rpx;
+  color: #FFF8EE;
+  font-size: 52rpx;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 1rpx;
+}
+
+.login-title-gold {
+  color: #F1C27D;
+}
+
+.login-sub {
+  margin-top: 22rpx;
+  color: rgba(255, 242, 226, 0.7);
+  font-size: 23rpx;
+  letter-spacing: 2rpx;
+}
+
+.login-seal {
+  position: absolute;
+  right: -14rpx;
+  bottom: -30rpx;
+  color: rgba(245, 200, 140, 0.08);
+  font-size: 300rpx;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* ---------------- 登录形态：表单区域 ---------------- */
+
+.login-body {
+  position: relative;
+  z-index: 3;
+  margin-top: -66rpx;
+  padding: 0 28rpx 70rpx;
+}
+
+.guest-notice {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+  padding: 24rpx 24rpx;
+  border-radius: 28rpx;
+  border: 1rpx solid rgba(196, 72, 32, 0.14);
+  background: #FFF9F0;
+  box-shadow: 0 10rpx 30rpx rgba(70, 40, 15, 0.06);
+}
+
+.guest-notice-icon {
+  flex: none;
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: #FBE8DC;
+  color: #B5431E;
+  font-size: 30rpx;
+  font-weight: 700;
+  text-align: center;
+  line-height: 64rpx;
+}
+
+.guest-notice-copy {
+  flex: 1;
+  min-width: 0;
+  margin: 0 18rpx;
+}
+
+.guest-notice-title {
+  display: block;
+  color: #2B2118;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.guest-notice-text {
+  display: block;
+  margin-top: 6rpx;
+  color: #8A7863;
+  font-size: 21rpx;
+  line-height: 1.55;
+}
+
+.guest-notice-btn {
+  flex: none;
+  padding: 14rpx 24rpx;
+  border-radius: 34rpx;
+  background: #2B2118;
+  color: #FFF2DE;
+  font-size: 22rpx;
+  letter-spacing: 1rpx;
+  white-space: nowrap;
+}
+
+.login-card {
+  padding: 40rpx 36rpx 36rpx;
+  border-radius: 36rpx;
+  border: 1rpx solid rgba(90, 60, 30, 0.06);
+  background: #FFFDF9;
+  box-shadow: 0 18rpx 60rpx rgba(60, 40, 20, 0.08);
+}
+
+.login-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.login-card-title {
+  color: #2B2118;
+  font-size: 40rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+}
+
+.login-card-tag {
+  padding: 4rpx 14rpx;
+  border-radius: 8rpx;
+  border: 1rpx solid #E3D5C2;
+  color: #A18C74;
+  font-size: 18rpx;
+  letter-spacing: 3rpx;
+}
+
+.notice-strip {
+  margin-top: 22rpx;
+  padding: 16rpx 22rpx;
+  border-radius: 16rpx;
+  background: #FFF2DB;
+  color: #8A5A12;
+  font-size: 23rpx;
+  line-height: 1.55;
+}
+
+.field {
+  margin-top: 28rpx;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 12rpx;
+  color: #7D6C58;
+  font-size: 23rpx;
+  letter-spacing: 2rpx;
+}
+
+.field-box {
+  display: flex;
+  align-items: center;
+  height: 98rpx;
+  padding: 0 24rpx;
+  border-radius: 22rpx;
+  border: 2rpx solid transparent;
+  background: #F7F1E7;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.field-focus {
+  border-color: #C4481F;
+  background: #FFFBF5;
+  box-shadow: 0 0 0 6rpx rgba(196, 72, 31, 0.08);
+}
+
+.field-prefix {
+  flex: none;
+  width: 64rpx;
+  color: #B09B82;
+  font-size: 22rpx;
+}
+
+.field-input {
+  flex: 1;
+  height: 98rpx;
+  line-height: 98rpx;
+  color: #2B2118;
+  font-size: 29rpx;
+}
+
+.field-placeholder {
+  color: #BCAB96;
+}
+
+.field-eye {
+  flex: none;
+  padding: 16rpx 4rpx 16rpx 24rpx;
+  color: #B5431E;
+  font-size: 23rpx;
+  white-space: nowrap;
+}
+
+.login-error {
+  display: flex;
+  align-items: center;
+  margin-top: 20rpx;
+  color: #B23A1A;
+  font-size: 23rpx;
+  line-height: 1.5;
+}
+
+.login-error-dot {
+  flex: none;
+  width: 28rpx;
+  height: 28rpx;
+  margin-right: 10rpx;
+  border-radius: 50%;
+  background: #C4481F;
+  color: #FFF8EE;
+  font-size: 20rpx;
+  text-align: center;
+  line-height: 28rpx;
+}
+
+.login-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100rpx;
+  margin-top: 32rpx;
+  border-radius: 50rpx;
+  background: linear-gradient(135deg, #C4481F, #A93416);
+  color: #FFF8EE;
+  font-size: 30rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+  box-shadow: 0 14rpx 30rpx rgba(196, 72, 31, 0.25);
+}
+
+.login-btn-busy {
+  opacity: 0.7;
+}
+
+.login-btn-arrow {
+  margin-left: 14rpx;
+  font-size: 30rpx;
+}
+
+.login-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  margin-top: 24rpx;
+  color: #B09B82;
+  font-size: 20rpx;
+  letter-spacing: 1rpx;
+}
+
+.login-foot-sep {
+  margin: 0 10rpx;
+}
+
+.demo-card {
+  margin-top: 24rpx;
+  padding: 26rpx 24rpx;
+  border-radius: 28rpx;
+  border: 2rpx dashed #E4C89E;
+  background: #FBF2E4;
+}
+
+.demo-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.demo-title {
+  color: #6B4A24;
+  font-size: 25rpx;
+  font-weight: 600;
+}
+
+.demo-tip {
+  margin-left: 14rpx;
+  color: #A5865D;
+  font-size: 20rpx;
+}
+
+.demo-list {
+  margin-top: 10rpx;
+}
+
+.demo-item {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 0;
+  border-top: 1rpx solid rgba(178, 140, 90, 0.16);
+}
+
+.demo-item:first-child {
+  border-top: none;
+}
+
+.demo-role {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 20rpx;
+  background: #6B4A24;
+  color: #FBE9CB;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.demo-info {
+  flex: 1;
+  min-width: 0;
+  margin-left: 18rpx;
+}
+
+.demo-name {
+  display: block;
+  color: #3B2A18;
+  font-size: 27rpx;
+  font-weight: 600;
+}
+
+.demo-no {
+  display: block;
+  margin-top: 4rpx;
+  color: #917550;
+  font-size: 21rpx;
+}
+
+.demo-fill {
+  flex: none;
+  color: #B5431E;
+  font-size: 22rpx;
+}
+
+.login-security {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 30rpx;
+  padding: 0 10rpx;
+  color: #9A8872;
+  font-size: 21rpx;
+  line-height: 1.6;
+}
+
+.login-security-icon {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32rpx;
+  height: 32rpx;
+  margin: 3rpx 10rpx 0 0;
+  border-radius: 8rpx;
+  background: #EFE3D2;
+  color: #8A6A44;
+  font-size: 18rpx;
+}
+
+/* ---------------- 工作台形态：深色首屏 ---------------- */
+
+.work-hero {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 108rpx;
+  background: linear-gradient(155deg, #2A1D13 0%, #3A2819 55%, #56321D 100%);
+  border-bottom-left-radius: 52rpx;
+  border-bottom-right-radius: 52rpx;
+}
+
+.work-nav {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 214rpx 0 40rpx;
+  box-sizing: border-box;
+}
+
+.work-brand {
+  display: flex;
+  align-items: center;
+  color: rgba(255, 240, 220, 0.72);
+  font-size: 24rpx;
+  letter-spacing: 2rpx;
+}
+
+.work-brand-dot {
+  width: 10rpx;
+  height: 10rpx;
+  margin-right: 12rpx;
+  border-radius: 50%;
+  background: #F1C27D;
+}
+
+.logout-btn {
+  flex: none;
+  padding: 10rpx 22rpx;
+  border-radius: 30rpx;
+  border: 1rpx solid rgba(246, 215, 174, 0.28);
+  background: rgba(255, 255, 255, 0.05);
+  color: #F6D7AE;
+  font-size: 23rpx;
+  white-space: nowrap;
+}
+
+.work-hero-body {
+  position: relative;
+  z-index: 1;
+  padding: 30rpx 44rpx 0;
+}
+
+.work-greet {
+  color: #FFF8EE;
+  font-size: 44rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+}
+
+.work-role-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 18rpx;
+}
+
+.work-role-badge {
+  margin-right: 14rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 24rpx;
+  border: 1rpx solid rgba(241, 194, 125, 0.35);
+  background: rgba(241, 194, 125, 0.18);
+  color: #F1C27D;
+  font-size: 21rpx;
+  letter-spacing: 1rpx;
+}
+
+.work-no {
+  color: rgba(255, 244, 231, 0.68);
+  font-size: 22rpx;
+  letter-spacing: 1rpx;
+}
+
+.work-title {
+  margin-left: 14rpx;
+  color: rgba(255, 244, 231, 0.55);
+  font-size: 22rpx;
+}
+
+.work-date {
+  margin-top: 22rpx;
+  color: rgba(255, 244, 231, 0.5);
+  font-size: 21rpx;
+  letter-spacing: 1rpx;
+}
+
+.work-seal {
+  position: absolute;
+  right: -10rpx;
+  bottom: -30rpx;
+  color: rgba(245, 200, 140, 0.08);
+  font-size: 300rpx;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.work-body {
+  position: relative;
+  z-index: 3;
+  margin-top: -64rpx;
+  padding: 0 28rpx 70rpx;
+}
+
+/* ---------------- 工作台形态：加载与错误 ---------------- */
+
+.state-card {
+  padding: 64rpx 36rpx;
+  border-radius: 32rpx;
+  background: #FFFDF9;
+  text-align: center;
+  box-shadow: 0 18rpx 60rpx rgba(60, 40, 20, 0.08);
+}
+
+.skeleton {
+  height: 28rpx;
+  margin: 0 auto 20rpx;
+  border-radius: 14rpx;
+  background: #EFE4D4;
+  animation: skeletonPulse 1.2s ease-in-out infinite;
+}
+
+.skeleton-wide {
+  width: 70%;
+  height: 44rpx;
+}
+
+.skeleton-mid {
+  width: 86%;
+}
+
+.skeleton-short {
+  width: 48%;
+}
+
+@keyframes skeletonPulse {
+  0% { opacity: 0.45; }
+  50% { opacity: 1; }
+  100% { opacity: 0.45; }
+}
+
+.state-glyph {
+  width: 88rpx;
+  height: 88rpx;
+  margin: 0 auto 22rpx;
+  border-radius: 50%;
+  background: #FBE8DC;
+  color: #B5431E;
+  font-size: 42rpx;
+  font-weight: 700;
+  line-height: 88rpx;
+}
+
+.state-title {
+  display: block;
+  color: #2B2118;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.state-text {
+  display: block;
+  margin-top: 14rpx;
+  color: #8A7863;
+  font-size: 23rpx;
+  line-height: 1.6;
+}
+
+.state-btn {
+  display: inline-block;
+  margin-top: 28rpx;
+  padding: 18rpx 46rpx;
+  border-radius: 44rpx;
+  background: #C4481F;
+  color: #FFF8EE;
+  font-size: 24rpx;
+  letter-spacing: 1rpx;
+}
+
+/* ---------------- 工作台形态：考勤卡 ---------------- */
+
+.attend-card,
+.overview-card {
+  padding: 32rpx 30rpx;
+  border-radius: 32rpx;
+  border: 1rpx solid rgba(90, 60, 30, 0.05);
+  background: #FFFDF9;
+  box-shadow: 0 12rpx 40rpx rgba(70, 45, 20, 0.06);
+}
+
+.overview-card {
+  margin-top: 24rpx;
+}
+
+.card-kicker {
+  display: block;
+  color: #B5431E;
+  font-size: 19rpx;
+  font-weight: 600;
+  letter-spacing: 3rpx;
+}
+
+.attend-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.attend-head-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.attend-title {
+  display: block;
+  margin-top: 10rpx;
+  color: #2B2118;
+  font-size: 36rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+}
+
+.attend-link {
+  flex: none;
+  padding: 8rpx 0 8rpx 20rpx;
+  color: #8D7860;
+  font-size: 22rpx;
+  white-space: nowrap;
+}
+
+.attend-hint {
+  display: block;
+  margin-top: 22rpx;
+  color: #7A6A57;
+  font-size: 24rpx;
+  line-height: 1.65;
+}
+
+.attend-times {
+  display: flex;
+  align-items: center;
+  margin-top: 24rpx;
+  padding: 24rpx 22rpx;
+  border-radius: 22rpx;
+  background: #F8F2E9;
+}
+
+.attend-time-item {
+  flex: none;
+}
+
+.attend-time-label {
+  display: block;
+  color: #9A8771;
+  font-size: 20rpx;
+  letter-spacing: 1rpx;
+}
+
+.attend-time-value {
+  display: block;
+  margin-top: 6rpx;
+  color: #2B2118;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.attend-time-line {
+  position: relative;
+  flex: 1;
+  height: 2rpx;
+  margin: 0 18rpx;
+  background: #DCCDB9;
+}
+
+.attend-time-dot {
+  position: absolute;
+  left: 50%;
+  top: -4rpx;
+  width: 10rpx;
+  height: 10rpx;
+  margin-left: -5rpx;
+  border-radius: 50%;
+  background: #C4481F;
+}
+
+.attend-duration {
+  flex: none;
+  margin-left: 22rpx;
+  text-align: right;
+}
+
+.attend-duration-num {
+  display: block;
+  color: #B5431E;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.attend-duration-label {
+  display: block;
+  margin-top: 6rpx;
+  color: #9A8771;
+  font-size: 19rpx;
+}
+
+.clock-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 112rpx;
+  margin-top: 24rpx;
+  border-radius: 28rpx;
+}
+
+.clock-none {
+  background: linear-gradient(135deg, #D55428, #B73A17);
+  color: #FFF8EE;
+  box-shadow: 0 12rpx 26rpx rgba(196, 72, 31, 0.22);
+}
+
+.clock-working {
+  background: #2B2118;
+  color: #FFF4E3;
+}
+
+.clock-done {
+  background: #F0E9DF;
+  color: #A79680;
+}
+
+.clock-busy {
+  opacity: 0.65;
+}
+
+.clock-btn-main {
+  font-size: 31rpx;
+  font-weight: 700;
+  letter-spacing: 3rpx;
+}
+
+.clock-btn-sub {
+  margin-top: 8rpx;
+  font-size: 20rpx;
+  letter-spacing: 1rpx;
+  opacity: 0.72;
+}
+
+/* ---------------- 工作台形态：今日订单概览 ---------------- */
+
+.overview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.overview-revenue {
+  color: #8D7860;
+  font-size: 22rpx;
+}
+
+.overview-revenue-num {
+  margin-left: 6rpx;
+  color: #B5431E;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.overview-summary {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  margin-top: 18rpx;
+}
+
+.overview-total {
+  color: #2B2118;
+  font-size: 64rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.overview-total-unit {
+  margin-left: 8rpx;
+  color: #8D7860;
+  font-size: 23rpx;
+}
+
+.overview-detail {
+  margin-left: 18rpx;
+  color: #A08C76;
+  font-size: 21rpx;
+}
+
+.tile-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 24rpx;
+}
+
+.tile {
+  width: calc(50% - 10rpx);
+  margin-bottom: 20rpx;
+  padding: 24rpx 22rpx;
+  border-radius: 24rpx;
+  background: #F8F2E9;
+  box-sizing: border-box;
+}
+
+.tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tile-label {
+  color: #6E5B47;
+  font-size: 23rpx;
+  letter-spacing: 1rpx;
+}
+
+.tile-arrow {
+  color: #B7A58F;
+  font-size: 28rpx;
+  line-height: 1;
+}
+
+.tile-count {
+  display: block;
+  margin-top: 6rpx;
+  color: #2B2118;
+  font-size: 52rpx;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.tile-hint {
+  display: block;
+  margin-top: 6rpx;
+  color: #9A8771;
+  font-size: 20rpx;
+}
+
+.tile-amber { background: #FFF6E3; }
+.tile-amber .tile-count { color: #B87816; }
+
+.tile-orange { background: #FDF0E8; }
+.tile-orange .tile-count { color: #C4481F; }
+
+.tile-blue { background: #EEF4F7; }
+.tile-blue .tile-count { color: #2E6683; }
+
+.tile-green { background: #EDF5EA; }
+.tile-green .tile-count { color: #3D7A3A; }
+
+.overview-all {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4rpx;
+  padding: 24rpx 4rpx 2rpx;
+  border-top: 1rpx solid #F0E5D6;
+  color: #B5431E;
+  font-size: 23rpx;
+  letter-spacing: 1rpx;
+}
+
+/* ---------------- 工作台形态：快捷入口 ---------------- */
+
+.quick-grid {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24rpx;
+}
+
+.quick-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: calc(33.333% - 9rpx);
+  padding: 26rpx 8rpx 24rpx;
+  border-radius: 26rpx;
+  border: 1rpx solid rgba(90, 60, 30, 0.05);
+  background: #FFFDF9;
+  box-shadow: 0 8rpx 24rpx rgba(70, 45, 20, 0.05);
+  box-sizing: border-box;
+}
+
+.quick-glyph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68rpx;
+  height: 68rpx;
+  margin-bottom: 14rpx;
+  border-radius: 50%;
+  background: #F6ECDD;
+  color: #8A5A2A;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.quick-name {
+  color: #2B2118;
+  font-size: 24rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+}
+
+.quick-sub {
+  margin-top: 6rpx;
+  color: #A08C76;
+  font-size: 18rpx;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.work-footnote {
+  margin-top: 28rpx;
+  padding: 0 12rpx;
+  color: #AC9B87;
+  font-size: 20rpx;
+  line-height: 1.6;
+  text-align: center;
+}

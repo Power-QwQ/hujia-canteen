@@ -1,0 +1,272 @@
+<!--
+  员工专用页
+  结构分两大块：未登录时显示“顾客提醒 + 工号登录 + 演示账号”，
+  已登录时显示“员工工作台（考勤打卡 + 今日订单概览 + 快捷入口）”。
+  两个形态的根节点通过 wx:if / wx:else 互斥，不会同时出现。
+-->
+<view class="staff-page">
+
+  <!-- ==================== 形态一：员工登录 ==================== -->
+  <block wx:if="{{!loggedIn}}">
+    <view class="login-hero" style="padding-top: {{statusBarHeight}}px;">
+      <view class="login-nav" style="height: {{navBarHeight}}px;">
+        <view class="back-pill" bindtap="goMenu">‹ 返回点餐</view>
+        <text class="login-nav-title">员工专用</text>
+      </view>
+      <view class="login-hero-body">
+        <view class="login-eyebrow">HUJIA STAFF · 员工通道</view>
+        <view class="login-title serif">工号登录，<text class="login-title-gold">开始今天的工作。</text></view>
+        <view class="login-sub">打卡考勤 · 接单备餐 · 配送送达 · 订单确认</view>
+      </view>
+      <view class="login-seal serif">员</view>
+    </view>
+
+    <view class="login-body">
+      <!-- 顾客误入提醒：点餐不需要员工账号，同时提供一个直接回去的按钮 -->
+      <view class="guest-notice">
+        <view class="guest-notice-icon serif">客</view>
+        <view class="guest-notice-copy">
+          <text class="guest-notice-title">你只是想点餐？</text>
+          <text class="guest-notice-text">顾客点餐不用登录员工账号，请勿使用他人工号。</text>
+        </view>
+        <view class="guest-notice-btn" catchtap="goMenu">去点餐</view>
+      </view>
+
+      <!-- 工号登录表单 -->
+      <view class="login-card">
+        <view class="login-card-head">
+          <text class="login-card-title serif">员工登录</text>
+          <text class="login-card-tag">STAFF ONLY</text>
+        </view>
+
+        <view class="notice-strip" wx:if="{{expiredNotice}}">
+          <text>{{expiredNotice}}</text>
+        </view>
+
+        <view class="field">
+          <text class="field-label">员工工号</text>
+          <view class="field-box {{focusField === 'employeeNo' ? 'field-focus' : ''}}">
+            <text class="field-prefix">工号</text>
+            <input
+              class="field-input"
+              value="{{employeeNo}}"
+              data-field="employeeNo"
+              bindinput="onLoginInput"
+              bindfocus="onFieldFocus"
+              bindblur="onFieldBlur"
+              placeholder="例如 HJ001"
+              placeholder-class="field-placeholder"
+              maxlength="32"
+              confirm-type="next"
+            />
+          </view>
+        </view>
+
+        <view class="field">
+          <text class="field-label">登录密码</text>
+          <view class="field-box {{focusField === 'password' ? 'field-focus' : ''}}">
+            <text class="field-prefix">密码</text>
+            <input
+              class="field-input"
+              value="{{password}}"
+              data-field="password"
+              bindinput="onLoginInput"
+              bindfocus="onFieldFocus"
+              bindblur="onFieldBlur"
+              password="{{!showPassword}}"
+              placeholder="请输入登录密码"
+              placeholder-class="field-placeholder"
+              maxlength="64"
+              confirm-type="done"
+              bindconfirm="submitLogin"
+            />
+            <view class="field-eye" catchtap="toggleShowPassword">{{showPassword ? '隐藏' : '显示'}}</view>
+          </view>
+        </view>
+
+        <view class="login-error" wx:if="{{loginError}}">
+          <text class="login-error-dot">!</text>
+          <text>{{loginError}}</text>
+        </view>
+
+        <view class="login-btn {{submitting ? 'login-btn-busy' : ''}}" bindtap="submitLogin">
+          <text>{{submitting ? '正在验证…' : '登录员工工作台'}}</text>
+          <text class="login-btn-arrow" wx:if="{{!submitting}}">→</text>
+        </view>
+
+        <view class="login-foot">
+          <text>账号由食堂管理员统一分配</text>
+          <text class="login-foot-sep">·</text>
+          <text>请勿共享密码</text>
+        </view>
+      </view>
+
+      <!-- 演示账号：只有后端关闭了演示提示开关后才会自动隐藏 -->
+      <view class="demo-card" wx:if="{{demoStaff.length}}">
+        <view class="demo-head">
+          <text class="demo-title">演示账号</text>
+          <text class="demo-tip">点一下即可填入，仅用于功能体验</text>
+        </view>
+        <view class="demo-list">
+          <view class="demo-item" wx:for="{{demoStaff}}" wx:key="employeeNo" data-index="{{index}}" bindtap="fillDemo">
+            <view class="demo-role serif">{{item.roleLabel}}</view>
+            <view class="demo-info">
+              <text class="demo-name">{{item.name}}</text>
+              <text class="demo-no">{{item.employeeNo}} · 密码 {{item.password}}</text>
+            </view>
+            <text class="demo-fill">填入 ›</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="login-security">
+        <text class="login-security-icon">盾</text>
+        <text>员工工作区与顾客点餐身份相互独立：登录员工账号不会影响你的顾客订单与购物车。</text>
+      </view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <!-- ==================== 形态二：员工工作台 ==================== -->
+    <view class="work-hero" style="padding-top: {{statusBarHeight}}px;">
+      <view class="work-nav" style="height: {{navBarHeight}}px;">
+        <view class="work-brand">
+          <view class="work-brand-dot"></view>
+          <text>员工工作台</text>
+        </view>
+        <view class="logout-btn" bindtap="onLogout">{{loggingOut ? '退出中…' : '退出登录'}}</view>
+      </view>
+      <view class="work-hero-body">
+        <view class="work-greet serif">{{greeting}}，{{staff.name}}</view>
+        <view class="work-role-row">
+          <text class="work-role-badge">{{roleLabel}}</text>
+          <text class="work-no">{{staffNoLabel}}</text>
+          <text class="work-title" wx:if="{{staff.title}}">{{staff.title}}</text>
+        </view>
+        <view class="work-date">{{attendanceDateLabel || todayLabel}}</view>
+      </view>
+      <view class="work-seal serif">{{staffInitial}}</view>
+    </view>
+
+    <view class="work-body">
+      <!-- 首次加载用骨架占位避免白屏；加载失败给出原因与重试按钮；两者互斥 -->
+      <view class="state-card" wx:if="{{pageLoading}}">
+        <view class="skeleton skeleton-wide"></view>
+        <view class="skeleton skeleton-mid"></view>
+        <view class="skeleton skeleton-short"></view>
+        <text class="state-text">正在同步工作台…</text>
+      </view>
+
+      <view class="state-card" wx:elif="{{dataError}}">
+        <view class="state-glyph serif">!</view>
+        <text class="state-title">工作台暂时没有加载出来</text>
+        <text class="state-text">{{dataError}}</text>
+        <view class="state-btn" bindtap="retryWorkbench">重新加载</view>
+      </view>
+
+      <block wx:else>
+        <!-- 今日考勤 -->
+        <view class="attend-card">
+          <view class="attend-head">
+            <view class="attend-head-copy">
+              <text class="card-kicker">ATTENDANCE · 今日考勤</text>
+              <text class="attend-title serif">{{attendanceState === 'none' ? '今天还没有打卡' : attendanceState === 'working' ? '正在工作中' : '今天已下班'}}</text>
+            </view>
+            <view class="attend-link" bindtap="goAttendance">考勤记录 ›</view>
+          </view>
+
+          <view class="attend-main" wx:if="{{attendanceState === 'none'}}">
+            <text class="attend-hint">上班前先打上班卡，系统会记录出勤与当日工时；下班后记得再打一次下班卡。</text>
+          </view>
+
+          <view class="attend-times" wx:else>
+            <view class="attend-time-item">
+              <text class="attend-time-label">上班</text>
+              <text class="attend-time-value">{{attendance.clockInText}}</text>
+            </view>
+            <view class="attend-time-line"><view class="attend-time-dot"></view></view>
+            <view class="attend-time-item">
+              <text class="attend-time-label">下班</text>
+              <text class="attend-time-value">{{attendanceState === 'working' ? '进行中' : attendance.clockOutText}}</text>
+            </view>
+            <view class="attend-duration">
+              <text class="attend-duration-num">{{attendance.durationText}}</text>
+              <text class="attend-duration-label">{{attendanceState === 'working' ? '已工作时长' : '今日工作时长'}}</text>
+            </view>
+          </view>
+
+          <view class="clock-btn clock-{{attendanceState}} {{clockBusy ? 'clock-busy' : ''}}" bindtap="onClockTap">
+            <block wx:if="{{attendanceState === 'none'}}">
+              <text class="clock-btn-main">{{clockBusy ? '正在打卡…' : '上班打卡'}}</text>
+              <text class="clock-btn-sub">记录当前时间，开始工作</text>
+            </block>
+            <block wx:elif="{{attendanceState === 'working'}}">
+              <text class="clock-btn-main">{{clockBusy ? '正在打卡…' : '下班打卡'}}</text>
+              <text class="clock-btn-sub">结束今日工作并结算工时</text>
+            </block>
+            <block wx:else>
+              <text class="clock-btn-main">今日已下班</text>
+              <text class="clock-btn-sub">辛苦啦，明天再来打卡</text>
+            </block>
+          </view>
+        </view>
+
+        <!-- 今日订单概览 -->
+        <view class="overview-card">
+          <view class="overview-head">
+            <text class="card-kicker">TODAY · 今日订单</text>
+            <text class="overview-revenue">营业额 <text class="overview-revenue-num">{{revenueText}}</text></text>
+          </view>
+          <view class="overview-summary">
+            <text class="overview-total">{{totalOrders}}</text>
+            <text class="overview-total-unit">单</text>
+            <text class="overview-detail">已完成 {{completedCount}} 单 · 已取消 {{cancelledCount}} 单</text>
+          </view>
+
+          <view class="tile-grid">
+            <view
+              class="tile tile-{{item.tone}}"
+              wx:for="{{tiles}}"
+              wx:key="key"
+              data-filter="{{item.key}}"
+              bindtap="goStaffOrders"
+            >
+              <view class="tile-top">
+                <text class="tile-label">{{item.label}}</text>
+                <text class="tile-arrow">›</text>
+              </view>
+              <text class="tile-count">{{item.count}}</text>
+              <text class="tile-hint">{{item.hint}}</text>
+            </view>
+          </view>
+
+          <view class="overview-all" data-filter="all" bindtap="goStaffOrders">
+            <text>查看全部订单</text>
+            <text>→</text>
+          </view>
+        </view>
+
+        <!-- 快捷入口 -->
+        <view class="quick-grid">
+          <view class="quick-item" data-filter="all" bindtap="goStaffOrders">
+            <text class="quick-glyph serif">单</text>
+            <text class="quick-name">订单管理</text>
+            <text class="quick-sub">接单 · 出发 · 送达</text>
+          </view>
+          <view class="quick-item" bindtap="goAttendance">
+            <text class="quick-glyph serif">勤</text>
+            <text class="quick-name">考勤记录</text>
+            <text class="quick-sub">出勤天数与工时</text>
+          </view>
+          <view class="quick-item" bindtap="goPassword">
+            <text class="quick-glyph serif">钥</text>
+            <text class="quick-name">修改密码</text>
+            <text class="quick-sub">保护工作账号</text>
+          </view>
+        </view>
+
+        <view class="work-footnote">工作台每 15 秒自动刷新，下拉页面可立即同步最新订单。</view>
+      </block>
+    </view>
+  </block>
+</view>

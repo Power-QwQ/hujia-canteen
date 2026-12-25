@@ -1,0 +1,190 @@
+<!--
+  员工订单处理页
+  从上到下依次是：标题与当前员工、状态页签、数量统计、订单卡片列表（或加载/错误/空状态）。
+  订单卡片里的按钮由 utils/order.js 的 decorateStaffOrder 计算得出，与后端权限保持一致。
+-->
+<view class="st-page">
+
+  <!-- 页面标题与当前登录员工 -->
+  <view class="st-head">
+    <view class="st-head-copy">
+      <text class="st-kicker">ORDER DESK · 订单处理</text>
+      <text class="st-title serif">{{activeTabLabel}}</text>
+      <text class="st-subtitle">{{activeTabHint}}</text>
+    </view>
+    <view class="st-role-chip">
+      <text class="st-role-name">{{staffName}}</text>
+      <text class="st-role-label">{{staffRoleLabel}}</text>
+    </view>
+  </view>
+
+  <!-- 状态页签：横向滚动，选中项自动滚到可见位置 -->
+  <scroll-view
+    class="st-tabs"
+    scroll-x="{{true}}"
+    scroll-with-animation="{{true}}"
+    scroll-into-view="{{scrollIntoView}}"
+    enhanced="{{true}}"
+    show-scrollbar="{{false}}"
+  >
+    <view class="st-tabs-inner">
+      <view
+        class="st-tab {{item.key === activeTab ? 'st-tab-active' : ''}}"
+        wx:for="{{tabs}}"
+        wx:key="key"
+        id="tab-{{item.key}}"
+        data-key="{{item.key}}"
+        bindtap="onTabTap"
+      >
+        <text>{{item.label}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 列表数量与更新时间 -->
+  <view class="st-count-row">
+    <text class="st-count">共 {{totalShown}} 单</text>
+    <view class="st-refresh" bindtap="manualRefresh">
+      <text wx:if="{{updatedText}}">{{updatedText}} 更新 · </text>
+      <text>刷新</text>
+    </view>
+  </view>
+
+  <!-- 首次加载：骨架卡片 -->
+  <view class="st-skeleton" wx:if="{{loading}}">
+    <view class="st-skeleton-card" wx:for="{{[1, 2, 3]}}" wx:key="*this">
+      <view class="sk-bar sk-short"></view>
+      <view class="sk-bar sk-wide"></view>
+      <view class="sk-bar sk-mid"></view>
+      <view class="sk-bar sk-wide"></view>
+    </view>
+  </view>
+
+  <!-- 加载失败 -->
+  <view class="st-error" wx:elif="{{loadError}}">
+    <view class="st-error-glyph serif">!</view>
+    <text class="st-error-title">订单没有加载出来</text>
+    <text class="st-error-text">{{loadError}}</text>
+    <view class="st-error-btn" bindtap="retryLoad">重新加载</view>
+  </view>
+
+  <!-- 空列表 -->
+  <view class="st-empty" wx:elif="{{orders.length === 0}}">
+    <view class="st-empty-glyph serif">单</view>
+    <text class="st-empty-title">这里暂时没有订单</text>
+    <text class="st-empty-text" wx:if="{{activeTab === 'all'}}">今天还没有人下单，新订单进来后会自动出现在这里。</text>
+    <text class="st-empty-text" wx:elif="{{activeTab === 'history'}}">今天还没有已完结的订单，完成或取消后会显示在这里。</text>
+    <text class="st-empty-text" wx:else>当前没有「{{activeTabLabel}}」的订单，可以切换到其他页签看看。</text>
+    <view class="st-empty-btn" bindtap="manualRefresh">刷新订单</view>
+  </view>
+
+  <!-- 订单卡片列表 -->
+  <view class="st-list" wx:else>
+    <view class="st-order" wx:for="{{orders}}" wx:key="id">
+      <!-- 卡片头部：订单号、下单时间、状态标签 -->
+      <view class="st-card-head">
+        <view class="st-order-id">
+          <text class="st-no">No. {{item.orderNo}}</text>
+          <text class="st-time">{{item.placedText}} 下单</text>
+        </view>
+        <text class="status-tag tone-{{item.statusTone}}">{{item.statusLabel}}</text>
+      </view>
+
+      <!-- 送达地点与联系顾客 -->
+      <view class="st-destination">
+        <view class="st-dest-main">
+          <text class="st-dest-kicker">送 到</text>
+          <text class="st-dest-name serif">{{item.spot.name}}</text>
+          <text class="st-dest-address">{{item.spot.address}}</text>
+        </view>
+        <view class="st-call" wx:if="{{item.showCallCustomer}}" data-phone="{{item.contactPhone}}" catchtap="callCustomer">拨打</view>
+      </view>
+
+      <!-- 取餐人、电话与预计送达时间 -->
+      <view class="st-contact">
+        <text>取餐人 {{item.contactName}}</text>
+        <text class="st-contact-phone" wx:if="{{item.showCallCustomer}}" data-phone="{{item.contactPhone}}" catchtap="callCustomer">{{item.contactPhone}}</text>
+        <text class="st-eta" wx:if="{{item.etaClockText}}">预计 {{item.etaClockText}} 送达</text>
+      </view>
+
+      <!-- 顾客备注（如少辣、不要香菜） -->
+      <view class="st-remark" wx:if="{{item.remark}}">
+        <text class="st-remark-label">备注</text>
+        <text class="st-remark-text">{{item.remark}}</text>
+      </view>
+
+      <!-- 菜品明细 -->
+      <view class="st-items">
+        <view class="st-item" wx:for="{{item.items}}" wx:for-item="dish" wx:for-index="dishIndex" wx:key="id">
+          <text class="st-item-name">{{dish.dishName}}</text>
+          <text class="st-item-qty">× {{dish.quantity}}</text>
+          <text class="st-item-subtotal">{{dish.subtotalText}}</text>
+        </view>
+      </view>
+
+      <!-- 件数、支付方式与合计 -->
+      <view class="st-sum-row">
+        <view class="st-sum-left">
+          <text>共 {{item.itemCount}} 件</text>
+          <text class="st-pay">{{item.paymentLabel || '到点线下结算'}}</text>
+        </view>
+        <view class="st-sum-price">
+          <text class="st-sum-label">合计</text>
+          <text class="st-sum-total">{{item.totalText}}</text>
+        </view>
+      </view>
+
+      <!-- 骑手信息（开始配送后才有） -->
+      <view class="st-meta" wx:if="{{item.showRiderInfo}}">
+        <text class="st-meta-label">骑手</text>
+        <text class="st-meta-value">{{item.riderDisplay}}</text>
+      </view>
+
+      <!-- 取消原因 -->
+      <view class="st-meta st-meta-cancel" wx:if="{{item.status === 'cancelled' && item.cancelReason}}">
+        <text class="st-meta-label">取消原因</text>
+        <text class="st-meta-value">{{item.cancelReason}}</text>
+      </view>
+
+      <!-- 当前角色无需操作时的说明（如配送员看到待接单、顾客还未确认完成等） -->
+      <view class="st-hint" wx:if="{{item.actionHint}}">{{item.actionHint}}</view>
+
+      <!-- 可执行操作：取消订单（仅店长）、接单、开始配送、确认送达 -->
+      <view class="st-actions" wx:if="{{item.canCancel || item.canAccept || item.canDispatch || item.canArrive}}">
+        <view
+          class="st-btn st-btn-ghost {{actingId === item.id ? 'st-btn-busy' : ''}}"
+          wx:if="{{item.canCancel}}"
+          data-id="{{item.id}}"
+          data-action="cancel"
+          catchtap="onCancelTap"
+        >{{actingId === item.id && actingAction === 'cancel' ? '取消中…' : '取消订单'}}</view>
+
+        <view
+          class="st-btn st-btn-primary {{actingId === item.id ? 'st-btn-busy' : ''}}"
+          wx:if="{{item.canAccept}}"
+          data-id="{{item.id}}"
+          data-action="accept"
+          catchtap="onPrimaryAction"
+        >{{actingId === item.id && actingAction === 'accept' ? '处理中…' : '接单并备餐'}}</view>
+
+        <view
+          class="st-btn st-btn-primary {{actingId === item.id ? 'st-btn-busy' : ''}}"
+          wx:if="{{item.canDispatch}}"
+          data-id="{{item.id}}"
+          data-action="dispatch"
+          catchtap="onPrimaryAction"
+        >{{actingId === item.id && actingAction === 'dispatch' ? '处理中…' : '取餐出发'}}</view>
+
+        <view
+          class="st-btn st-btn-primary {{actingId === item.id ? 'st-btn-busy' : ''}}"
+          wx:if="{{item.canArrive}}"
+          data-id="{{item.id}}"
+          data-action="arrive"
+          catchtap="onPrimaryAction"
+        >{{actingId === item.id && actingAction === 'arrive' ? '处理中…' : '我已送达'}}</view>
+      </view>
+    </view>
+
+    <view class="st-footnote">每 15 秒自动刷新 · 下拉页面可立即同步最新订单</view>
+  </view>
+</view>

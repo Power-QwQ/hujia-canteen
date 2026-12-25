@@ -1,0 +1,141 @@
+<!-- 消息中心：页头 → 订单通知 → 食堂公告 -->
+<view class="messages-page">
+  <!-- 页头 -->
+  <view class="messages-head">
+    <view class="head-copy">
+      <text class="head-kicker">MESSAGE CENTER</text>
+      <text class="head-title serif">消息中心</text>
+      <text class="head-sub">后厨与骑手的每一步，都会及时告诉你</text>
+    </view>
+    <view class="head-badge {{hasUnread ? 'head-badge-hot' : ''}}">
+      <text class="head-badge-num">{{unreadCount}}</text>
+      <text class="head-badge-label">未读</text>
+    </view>
+  </view>
+
+  <!-- 点餐流程速览：顾客即使还没收到通知，也能先看懂一单饭会经过哪些环节 -->
+  <view class="flow-card">
+    <view class="flow-head">
+      <text class="flow-title serif">一单热饭的旅程</text>
+      <text class="flow-note">每一步都有消息提醒</text>
+    </view>
+    <view class="flow-steps">
+      <view class="flow-step">
+        <view class="flow-dot">1</view>
+        <text class="flow-name">选餐下单</text>
+        <text class="flow-desc">选好取餐点</text>
+      </view>
+      <view class="flow-step">
+        <view class="flow-dot">2</view>
+        <text class="flow-name">后厨接单</text>
+        <text class="flow-desc">现炒备餐中</text>
+      </view>
+      <view class="flow-step">
+        <view class="flow-dot">3</view>
+        <text class="flow-name">骑手配送</text>
+        <text class="flow-desc">实时看位置</text>
+      </view>
+      <view class="flow-step flow-step-last">
+        <view class="flow-dot">4</view>
+        <text class="flow-name">到点取餐</text>
+        <text class="flow-desc">用完点完成</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 首次加载 -->
+  <view class="card state-card" wx:if="{{loading}}">
+    <view class="loading-box">
+      <image class="loading-logo" src="/assets/brand/logo.png" mode="aspectFit" />
+      <text class="loading-text">正在收取消息…</text>
+    </view>
+  </view>
+
+  <!-- 加载失败 -->
+  <view class="card state-card" wx:elif="{{errorText}}">
+    <view class="error-box">
+      <view class="error-glyph serif">信</view>
+      <text class="error-title">消息没有加载出来</text>
+      <text class="error-desc">{{errorText}}</text>
+      <view class="btn btn-primary error-action" bindtap="retry">重新加载</view>
+    </view>
+  </view>
+
+  <!-- 全部为空 -->
+  <view class="card state-card" wx:elif="{{totalCount === 0}}">
+    <view class="empty">
+      <view class="empty-glyph serif">信</view>
+      <text class="empty-title">暂时没有新消息</text>
+      <text class="empty-desc">下单后，后厨接单、骑手出发、订单送达的通知都会出现在这里。</text>
+      <view class="btn btn-primary empty-action" bindtap="goMenu">去菜单看看</view>
+    </view>
+  </view>
+
+  <block wx:else>
+    <!-- 订单通知 -->
+    <view class="section" wx:if="{{notifications.length}}">
+      <view class="section-head">
+        <view class="section-title-row">
+          <text class="section-title serif">订单通知</text>
+          <text class="section-count">{{notifications.length}}</text>
+        </view>
+        <text
+          class="section-action {{(markingAll || !hasUnread) ? 'section-action-disabled' : ''}}"
+          bindtap="markAllRead"
+        >{{markingAll ? '处理中…' : '全部已读'}}</text>
+      </view>
+
+      <view
+        wx:for="{{notifications}}"
+        wx:key="id"
+        class="notice-card {{item.read ? 'notice-read' : 'notice-unread'}}"
+        data-index="{{index}}"
+        bindtap="onNotificationTap"
+      >
+        <view class="notice-mark tl-{{item.tone}} serif">{{item.glyph}}</view>
+        <view class="notice-body">
+          <view class="notice-top">
+            <text class="notice-title">{{item.title}}</text>
+            <text class="notice-time">{{item.timeText}}</text>
+          </view>
+          <text class="notice-content">{{item.content}}</text>
+          <view class="notice-foot">
+            <view class="notice-status">
+              <view class="unread-dot" wx:if="{{!item.read}}"></view>
+              <text class="notice-state">{{item.read ? '已读' : '未读'}}</text>
+              <text class="notice-sep" wx:if="{{item.orderId}}">·</text>
+              <text class="notice-link" wx:if="{{item.orderId}}">查看订单详情</text>
+            </view>
+            <text class="notice-arrow" wx:if="{{item.orderId}}">›</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 食堂公告 -->
+    <view class="section" wx:if="{{announcements.length}}">
+      <view class="section-head">
+        <view class="section-title-row">
+          <text class="section-title serif">食堂公告</text>
+          <text class="section-count">{{announcements.length}}</text>
+        </view>
+      </view>
+
+      <view class="bulletin-card" wx:for="{{announcements}}" wx:key="id">
+        <view class="bulletin-top">
+          <text class="bulletin-pin" wx:if="{{item.isPinned}}">置顶</text>
+          <text class="bulletin-title">{{item.title}}</text>
+          <text class="bulletin-time">{{item.timeText}}</text>
+        </view>
+        <text class="bulletin-content">{{item.content}}</text>
+        <view class="bulletin-foot">
+          <view class="bulletin-seal serif">胡</view>
+          <text class="bulletin-from">胡家食堂 · 食堂公告</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="messages-end">— 消息都在这里啦 —</view>
+    <view class="messages-bottom-space"></view>
+  </block>
+</view>

@@ -1,0 +1,95 @@
+<!-- 我的订单页：标题 → 筛选标签 → 订单卡片列表（支持加载更多） -->
+<view class="history-page">
+  <!-- 页头 -->
+  <view class="history-head">
+    <text class="history-kicker">MY ORDERS</text>
+    <text class="history-title serif">一餐一饭，都有记录</text>
+    <text class="history-sub" wx:if="{{!loading && !errorText}}">共 {{total}} 张订单 · 下拉可刷新</text>
+  </view>
+
+  <!-- 筛选标签 -->
+  <view class="tabs">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="key"
+      class="tab {{activeTab === item.key ? 'tab-active' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="onTabChange"
+    >
+      {{item.label}}
+    </view>
+  </view>
+
+  <!-- 首次加载 -->
+  <view class="state-card card" wx:if="{{loading}}">
+    <view class="loading-box">
+      <image class="loading-logo" src="/assets/brand/logo.png" mode="aspectFit" />
+      <text class="loading-text">正在翻找您的订单…</text>
+    </view>
+  </view>
+
+  <!-- 加载失败 -->
+  <view class="state-card card" wx:elif="{{errorText}}">
+    <view class="error-box">
+      <view class="error-glyph serif">单</view>
+      <text class="error-title">订单没有加载出来</text>
+      <text class="error-desc">{{errorText}}</text>
+      <view class="btn btn-primary error-action" bindtap="retry">重新加载</view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="state-card card" wx:elif="{{!orders.length}}">
+    <view class="empty">
+      <view class="empty-glyph serif">单</view>
+      <text class="empty-title">{{emptyTitle}}</text>
+      <text class="empty-desc">{{emptyDesc}}</text>
+      <view class="btn btn-primary empty-action" bindtap="goMenu">去菜单看看</view>
+    </view>
+  </view>
+
+  <!-- 订单列表 -->
+  <block wx:else>
+    <view
+      class="order-card"
+      wx:for="{{orders}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="openOrder"
+    >
+      <view class="order-main">
+        <image class="order-thumb" wx:if="{{item.thumb}}" src="{{item.thumb}}" mode="aspectFill" />
+        <view class="order-cover serif" wx:else>单</view>
+        <view class="order-body">
+          <view class="order-top">
+            <text class="order-no">{{item.orderNo}}</text>
+            <text class="status-tag tone-{{item.statusTone}}">{{item.statusLabel}}</text>
+          </view>
+          <text class="order-summary">{{item.summaryText}}</text>
+          <text class="order-time">{{item.placedText}}</text>
+          <view class="order-money">
+            <text class="order-count">共 {{item.itemCount}} 份</text>
+            <text class="order-total">{{item.totalText}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="order-foot">
+        <text class="order-foot-hint">{{item.footHint}}</text>
+        <text class="order-foot-link" wx:if="{{item.footAction}}">{{item.footAction}} ›</text>
+        <view
+          class="order-reorder"
+          wx:else
+          data-id="{{item.id}}"
+          catchtap="quickReorder"
+        >再来一单</view>
+      </view>
+    </view>
+
+    <!-- 列表底部 -->
+    <view class="list-end">
+      <text wx:if="{{loadingMore}}">正在加载更多订单…</text>
+      <text wx:elif="{{hasMore}}">上拉加载更多</text>
+      <text wx:else>— 已经到底啦 —</text>
+    </view>
+  </block>
+</view>

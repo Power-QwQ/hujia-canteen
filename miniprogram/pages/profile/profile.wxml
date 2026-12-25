@@ -1,0 +1,141 @@
+<!-- 个人资料页：深色会员卡 + 资料编辑表单 -->
+<view class="profile-page">
+  <!-- 首次加载 -->
+  <view class="state-wrap" wx:if="{{loading}}">
+    <view class="card state-card">
+      <view class="loading-box">
+        <image class="loading-logo" src="/assets/brand/logo.png" mode="aspectFit" />
+        <text class="loading-text">正在读取您的资料…</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载失败 -->
+  <view class="state-wrap" wx:elif="{{errorText}}">
+    <view class="card state-card">
+      <view class="error-box">
+        <view class="error-glyph serif">我</view>
+        <text class="error-title">资料没有加载出来</text>
+        <text class="error-desc">{{errorText}}</text>
+        <view class="btn btn-primary error-action" bindtap="retry">重新加载</view>
+      </view>
+    </view>
+  </view>
+
+  <block wx:else>
+    <!-- 账号展示卡 -->
+    <view class="profile-hero">
+      <view class="hero-orbit hero-orbit-one"></view>
+      <view class="hero-orbit hero-orbit-two"></view>
+      <view class="hero-top">
+        <view class="hero-avatar serif">{{user.avatarText || '客'}}</view>
+        <view class="hero-copy">
+          <text class="hero-kicker">HUJIA MEMBER</text>
+          <text class="hero-name serif">{{user.name || '食堂食客'}}</text>
+          <text class="hero-dept">{{user.department || '还没有填写部门 / 工位'}}</text>
+        </view>
+      </view>
+      <view class="hero-bottom">
+        <view class="hero-chip">
+          <view class="hero-chip-dot"></view>
+          <text>{{user.loginMode === 'wechat' ? '微信账号' : '本机游客账号'}}</text>
+        </view>
+        <text class="hero-id">No. {{user.id}}</text>
+      </view>
+      <view class="hero-phone" wx:if="{{user.phone}}">
+        <text class="hero-phone-label">联系手机</text>
+        <text class="hero-phone-value">{{user.phone}}</text>
+      </view>
+      <view class="hero-phone" wx:else>
+        <text class="hero-phone-label">联系手机</text>
+        <text class="hero-phone-empty">尚未填写，完善后下单更省事</text>
+      </view>
+    </view>
+
+    <!-- 资料编辑 -->
+    <view class="card form-card">
+      <view class="form-head">
+        <text class="form-title serif">基本资料</text>
+        <text class="form-sub">下单时会自动带入这些信息</text>
+      </view>
+
+      <view class="field">
+        <view class="field-label-row">
+          <text class="field-label">昵称</text>
+          <text class="field-hint">1-20 个字</text>
+        </view>
+        <input
+          class="field-input"
+          value="{{form.name}}"
+          maxlength="20"
+          placeholder="怎么称呼您"
+          placeholder-class="field-placeholder"
+          bindinput="onNameInput"
+        />
+        <text class="field-tip">下单时作为默认的取餐人姓名，可以随时修改。</text>
+      </view>
+
+      <view class="field">
+        <view class="field-label-row">
+          <text class="field-label">手机号</text>
+          <text class="field-hint">11 位手机号，可留空</text>
+        </view>
+        <input
+          class="field-input"
+          type="number"
+          value="{{form.phone}}"
+          maxlength="11"
+          placeholder="方便骑手联系您"
+          placeholder-class="field-placeholder"
+          bindinput="onPhoneInput"
+        />
+        <text class="field-tip">只用于订单联系与核对，不会公开展示。</text>
+      </view>
+
+      <view class="field">
+        <view class="field-label-row">
+          <text class="field-label">部门 / 工位</text>
+          <text class="field-hint">{{form.department.length}}/30</text>
+        </view>
+        <input
+          class="field-input"
+          value="{{form.department}}"
+          maxlength="30"
+          placeholder="例如：二车间 · 3 号流水线"
+          placeholder-class="field-placeholder"
+          bindinput="onDepartmentInput"
+        />
+        <text class="field-tip">写清楚部门或工位，食堂备餐和核对订单会更方便。</text>
+      </view>
+
+      <view class="form-actions">
+        <view
+          class="btn btn-primary btn-block save-btn {{(saving || !dirty) ? 'btn-disabled' : ''}}"
+          bindtap="saveProfile"
+        >{{saving ? '正在保存…' : '保存资料'}}</view>
+        <view class="reset-link" wx:if="{{dirty && !saving}}" bindtap="resetForm">放弃修改，恢复已保存内容</view>
+      </view>
+    </view>
+
+    <!-- 账号说明 -->
+    <view class="card note-card">
+      <view class="note-head">
+        <view class="note-seal serif">安</view>
+        <text class="note-title serif">关于当前账号</text>
+      </view>
+      <view class="note-line">
+        <text class="note-dot"></text>
+        <text class="note-text">当前使用本机游客账号，无需注册或密码即可点餐；订单和资料保存在食堂服务器中。</text>
+      </view>
+      <view class="note-line">
+        <text class="note-dot"></text>
+        <text class="note-text">更换手机、删除小程序或清除微信缓存后，会生成新的游客账号，请留意保存订单信息。</text>
+      </view>
+      <view class="note-line">
+        <text class="note-dot"></text>
+        <text class="note-text">如果您是食堂员工，请前往底部“员工专用”用工号登录，顾客端与员工端的数据相互独立。</text>
+      </view>
+    </view>
+    <view class="profile-bottom-space"></view>
+  </block>
+</view>

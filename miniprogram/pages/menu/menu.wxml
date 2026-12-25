@@ -1,0 +1,168 @@
+<!--
+  首页 · 今日菜单
+  结构：品牌头图（自定义导航）→ 主厨推荐 → 分类标签 → 双列菜品 → 底部餐盘结算条。
+-->
+<view class="menu-page">
+  <!-- ========== 品牌头图：延伸到状态栏，右上角已为胶囊按钮留白 ========== -->
+  <view class="hero">
+    <view class="hero-ring"></view>
+    <view class="hero-ring hero-ring-2"></view>
+    <view class="nav-row" style="padding-top: {{statusBarHeight}}px; height: {{statusBarHeight + navBarHeight}}px; padding-right: 190rpx;">
+      <image class="nav-logo" src="/assets/brand/logo.png" mode="aspectFill" />
+      <view class="nav-copy">
+        <text class="nav-name">胡家食堂</text>
+        <text class="nav-en">HUJIA CANTEEN</text>
+      </view>
+    </view>
+
+    <view class="hero-main">
+      <view class="hero-eyebrow">
+        <view class="hero-dot"></view>
+        <text>{{dateLabel}}</text>
+      </view>
+      <view class="hero-title serif">今天，也要<text class="hero-title-accent">好好吃饭</text>。</view>
+      <view class="hero-meta">
+        <text class="hero-campus">{{campusName}}</text>
+        <text class="hero-meta-sep">·</text>
+        <text>{{serviceHours}}</text>
+        <text class="hero-meta-sep">·</text>
+        <text>{{spotCount}} 个取餐点</text>
+      </view>
+    </view>
+    <text class="hero-stamp serif">胡</text>
+  </view>
+
+  <!-- ========== 菜单主体 ========== -->
+  <view class="menu-body">
+    <!-- 加载中 -->
+    <view class="state-card" wx:if="{{loading}}">
+      <view class="loading-box">
+        <image class="loading-logo" src="/assets/brand/logo.png" mode="aspectFit" />
+        <text class="loading-text">正在准备今日菜单…</text>
+      </view>
+    </view>
+
+    <!-- 加载失败 -->
+    <view class="state-card" wx:elif="{{errorText}}">
+      <view class="error-box">
+        <view class="error-glyph serif">饭</view>
+        <text class="error-title">菜单暂时端不上来</text>
+        <text class="error-desc">{{errorText}}</text>
+        <view class="btn btn-primary error-action" bindtap="retry">重新加载</view>
+      </view>
+    </view>
+
+    <!-- 菜单内容 -->
+    <block wx:else>
+      <!-- 今日主厨推荐（招牌菜） -->
+      <view class="signature-card fade-up" wx:if="{{showHero && signatureDish}}">
+        <image class="signature-img" src="{{signatureDish.image}}" mode="aspectFill" />
+        <view class="signature-shade"></view>
+        <view class="signature-badge">今日主厨推荐 · 招牌</view>
+        <view class="signature-info">
+          <view class="signature-name-row">
+            <text class="signature-name serif">{{signatureDish.name}}</text>
+            <text class="signature-eng">SIGNATURE</text>
+          </view>
+          <text class="signature-desc">{{signatureDish.description}}</text>
+          <view class="signature-bottom">
+            <view class="signature-price-wrap">
+              <text class="signature-price">{{signatureDish.priceText}}</text>
+              <text class="signature-origin" wx:if="{{signatureDish.originalPriceText}}">{{signatureDish.originalPriceText}}</text>
+            </view>
+            <view wx:if="{{signatureDish.isSoldOut}}" class="soldout-stamp">今日售罄</view>
+            <view wx:elif="{{signatureDish.qty > 0}}" class="stepper stepper-light">
+              <view class="stepper-btn" data-id="{{signatureDish.id}}" data-delta="-1" catchtap="adjustDish">−</view>
+              <text class="stepper-num">{{signatureDish.qty}}</text>
+              <view class="stepper-btn stepper-plus" data-id="{{signatureDish.id}}" data-delta="1" catchtap="adjustDish">+</view>
+            </view>
+            <view wx:else class="sig-add" data-id="{{signatureDish.id}}" data-delta="1" catchtap="adjustDish">
+              <text>加入餐盘</text>
+              <text class="sig-add-plus">+</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 分类标签，可横向滑动 -->
+      <scroll-view class="cat-scroll" scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}">
+        <view class="cat-row">
+          <view
+            wx:for="{{categories}}"
+            wx:key="key"
+            class="cat-pill {{activeCategory === item.key ? 'cat-active' : ''}}"
+            data-key="{{item.key}}"
+            bindtap="onCategoryTap"
+          >
+            <text>{{item.label}}</text>
+            <text class="cat-count">{{item.count}}</text>
+          </view>
+        </view>
+      </scroll-view>
+
+      <!-- 当前分类说明 -->
+      <view class="list-head">
+        <text class="list-subtitle">{{activeSubtitle}}</text>
+        <text class="list-count">共 {{activeDishes.length}} 款</text>
+      </view>
+
+      <!-- 双列菜品卡片 -->
+      <view class="dish-grid" wx:if="{{activeDishes.length > 0}}">
+        <view class="dish-card fade-up {{item.isSoldOut ? 'dish-soldout' : ''}}" wx:for="{{activeDishes}}" wx:key="id">
+          <view class="dish-cover">
+            <image class="dish-img" src="{{item.image}}" mode="aspectFill" lazy-load="{{true}}" />
+            <view class="dish-flag" wx:if="{{item.isSoldOut}}">今日售罄</view>
+            <view class="dish-flag dish-flag-gold" wx:elif="{{item.firstTag}}">{{item.firstTag}}</view>
+          </view>
+          <view class="dish-body">
+            <text class="dish-name">{{item.name}}</text>
+            <text class="dish-desc">{{item.description}}</text>
+            <view class="dish-foot">
+              <view class="dish-price-box">
+                <text class="price dish-price">{{item.priceText}}</text>
+                <text class="dish-origin" wx:if="{{item.originalPriceText}}">{{item.originalPriceText}}</text>
+              </view>
+              <text wx:if="{{item.isSoldOut}}" class="dish-sold">已售罄</text>
+              <view wx:elif="{{item.qty > 0}}" class="stepper">
+                <view class="stepper-btn stepper-minus" data-id="{{item.id}}" data-delta="-1" catchtap="adjustDish">−</view>
+                <text class="stepper-num">{{item.qty}}</text>
+                <view class="stepper-btn stepper-plus" data-id="{{item.id}}" data-delta="1" catchtap="adjustDish">+</view>
+              </view>
+              <view wx:else class="add-btn" data-id="{{item.id}}" data-delta="1" catchtap="adjustDish">+</view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 当前分类没有可点菜品 -->
+      <view class="empty" wx:else>
+        <view class="empty-glyph serif">菜</view>
+        <text class="empty-title">这个分类暂时没有菜品</text>
+        <text class="empty-desc">看看其它分类，或者稍后下拉刷新试试。</text>
+      </view>
+
+      <!-- 菜单落款 -->
+      <view class="menu-footer">
+        <view class="menu-footer-line"></view>
+        <text class="menu-footer-text">现炒现做 · 用心做好每一餐</text>
+        <view class="menu-footer-line"></view>
+      </view>
+    </block>
+  </view>
+
+  <!-- ========== 底部餐盘结算条：有菜时才出现 ========== -->
+  <view class="cart-bar" wx:if="{{!loading && !errorText && cartCount > 0}}">
+    <view class="cart-icon-wrap">
+      <image class="cart-icon" src="/assets/icons/cart.png" mode="aspectFit" />
+      <view class="cart-badge">{{cartCount}}</view>
+    </view>
+    <view class="cart-info">
+      <text class="cart-total">{{cartTotalText}}</text>
+      <text class="cart-note">到点线下结算 · 餐到付款</text>
+    </view>
+    <view class="cart-go" bindtap="goCheckout">
+      <text>去结算</text>
+      <text class="cart-go-arrow">→</text>
+    </view>
+  </view>
+</view>

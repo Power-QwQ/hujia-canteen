@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "考勤打卡",
+  "navigationBarBackgroundColor": "#2B2118",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#2B2118",
+  "backgroundTextStyle": "light"
+}

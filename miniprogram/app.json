@@ -1,0 +1,65 @@
+{
+  "pages": [
+    "pages/menu/menu",
+    "pages/delivery/delivery",
+    "pages/messages/messages",
+    "pages/mine/mine",
+    "pages/staff/staff",
+    "pages/order-confirm/order-confirm",
+    "pages/order-detail/order-detail",
+    "pages/order-history/order-history",
+    "pages/profile/profile",
+    "pages/staff-orders/staff-orders",
+    "pages/staff-attendance/staff-attendance",
+    "pages/staff-password/staff-password"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FBF5EC",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "胡家食堂",
+    "backgroundColor": "#F8F1E6",
+    "backgroundTextStyle": "dark",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "color": "#9B8B7A",
+    "selectedColor": "#D4522B",
+    "backgroundColor": "#FFFCF6",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/menu/menu",
+        "text": "菜单",
+        "iconPath": "assets/tabbar/menu.png",
+        "selectedIconPath": "assets/tabbar/menu-active.png"
+      },
+      {
+        "pagePath": "pages/delivery/delivery",
+        "text": "配送",
+        "iconPath": "assets/tabbar/delivery.png",
+        "selectedIconPath": "assets/tabbar/delivery-active.png"
+      },
+      {
+        "pagePath": "pages/messages/messages",
+        "text": "消息",
+        "iconPath": "assets/tabbar/messages.png",
+        "selectedIconPath": "assets/tabbar/messages-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "assets/tabbar/mine.png",
+        "selectedIconPath": "assets/tabbar/mine-active.png"
+      },
+      {
+        "pagePath": "pages/staff/staff",
+        "text": "员工专用",
+        "iconPath": "assets/tabbar/staff.png",
+        "selectedIconPath": "assets/tabbar/staff-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

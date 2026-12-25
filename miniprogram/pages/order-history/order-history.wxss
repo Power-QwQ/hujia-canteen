@@ -1,0 +1,215 @@
+/* 我的订单页：柔和米色背景、白色订单卡片、筛选标签 */
+
+.history-page {
+  min-height: 100vh;
+  padding: 30rpx 28rpx 60rpx;
+  background: #F8F1E6;
+  box-sizing: border-box;
+}
+
+/* ---------- 页头 ---------- */
+.history-head {
+  padding: 12rpx 6rpx 26rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.history-kicker {
+  font-size: 20rpx;
+  letter-spacing: 5rpx;
+  color: #B44422;
+  font-weight: 600;
+  font-family: "DIN Alternate", "Helvetica Neue", sans-serif;
+}
+
+.history-title {
+  margin-top: 10rpx;
+  font-size: 46rpx;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #2E241B;
+}
+
+.history-sub {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #9B8B7A;
+}
+
+/* ---------- 筛选标签 ---------- */
+.tabs {
+  display: flex;
+  align-items: center;
+  padding: 8rpx;
+  margin-bottom: 24rpx;
+  border-radius: 44rpx;
+  background: #EFE4D4;
+}
+
+.tab {
+  flex: 1;
+  height: 68rpx;
+  border-radius: 36rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25rpx;
+  color: #7D6B58;
+  transition: all 0.15s ease;
+}
+
+.tab-active {
+  background: #FFFCF7;
+  color: #B44422;
+  font-weight: 700;
+  box-shadow: 0 6rpx 16rpx rgba(91, 58, 29, 0.1);
+}
+
+.state-card {
+  padding: 48rpx 32rpx;
+}
+
+/* ---------- 订单卡片 ---------- */
+.order-card {
+  margin-bottom: 24rpx;
+  border-radius: 30rpx;
+  background: #FFFCF7;
+  border: 1rpx solid #F1E5D6;
+  box-shadow: 0 10rpx 26rpx rgba(91, 58, 29, 0.06);
+  overflow: hidden;
+}
+
+.order-main {
+  display: flex;
+  align-items: flex-start;
+  padding: 26rpx 24rpx 20rpx;
+}
+
+.order-thumb {
+  width: 144rpx;
+  height: 144rpx;
+  flex-shrink: 0;
+  border-radius: 24rpx;
+  background: #EFE3D3;
+}
+
+.order-cover {
+  width: 144rpx;
+  height: 144rpx;
+  flex-shrink: 0;
+  border-radius: 24rpx;
+  background: #F4E8D8;
+  color: #C7B29A;
+  font-size: 50rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.order-body {
+  flex: 1;
+  min-width: 0;
+  margin-left: 22rpx;
+}
+
+.order-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.order-no {
+  flex: 1;
+  min-width: 0;
+  margin-right: 12rpx;
+  font-size: 20rpx;
+  letter-spacing: 1rpx;
+  color: #A39382;
+  font-family: "DIN Alternate", "Helvetica Neue", sans-serif;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.order-summary {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2E241B;
+  line-height: 1.45;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.order-time {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 21rpx;
+  color: #9B8B7A;
+}
+
+.order-money {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 12rpx;
+}
+
+.order-count {
+  font-size: 21rpx;
+  color: #A0907F;
+}
+
+.order-total {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #C84220;
+  font-family: "DIN Alternate", "Helvetica Neue", "PingFang SC", sans-serif;
+}
+
+.order-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18rpx 24rpx;
+  border-top: 1rpx solid #F4EADF;
+  background: #FFFDFA;
+}
+
+.order-foot-hint {
+  flex: 1;
+  min-width: 0;
+  margin-right: 18rpx;
+  font-size: 22rpx;
+  color: #8A7A68;
+  line-height: 1.5;
+}
+
+.order-foot-link {
+  flex-shrink: 0;
+  font-size: 23rpx;
+  font-weight: 600;
+  color: #B44422;
+}
+
+.order-reorder {
+  flex-shrink: 0;
+  padding: 8rpx 24rpx;
+  border-radius: 28rpx;
+  border: 1rpx solid #E8C7B2;
+  color: #B44422;
+  font-size: 22rpx;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.list-end {
+  padding: 24rpx 0 12rpx;
+  text-align: center;
+  font-size: 21rpx;
+  color: #B4A594;
+  letter-spacing: 1rpx;
+}

@@ -1,0 +1,181 @@
+<!--
+  确认订单页
+  结构：结算提示 → 取餐点 → 取餐人 → 订单明细 → 备注 → 底部提交栏。
+-->
+<view class="confirm-page">
+  <!-- 首次加载 -->
+  <view class="state-wrap" wx:if="{{loading}}">
+    <view class="card state-card">
+      <view class="loading-box">
+        <image class="loading-logo" src="/assets/brand/logo.png" mode="aspectFit" />
+        <text class="loading-text">正在核对菜单与价格…</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载失败 -->
+  <view class="state-wrap" wx:elif="{{errorText}}">
+    <view class="card state-card">
+      <view class="error-box">
+        <view class="error-glyph serif">单</view>
+        <text class="error-title">订单信息没有加载出来</text>
+        <text class="error-desc">{{errorText}}</text>
+        <view class="btn btn-primary error-action" bindtap="retry">重新加载</view>
+      </view>
+    </view>
+  </view>
+
+  <block wx:else>
+    <view class="confirm-content">
+      <!-- 结算方式提醒 -->
+      <view class="notice-strip">
+        <view class="notice-seal">付</view>
+        <view class="notice-copy">
+          <text class="notice-title">{{paymentLabel}}</text>
+          <text class="notice-desc">{{paymentNote}}</text>
+        </view>
+      </view>
+
+      <!-- 餐盘为空 -->
+      <view class="card state-card" wx:if="{{empty}}">
+        <view class="empty">
+          <view class="empty-glyph serif">空</view>
+          <text class="empty-title">餐盘里还没有菜</text>
+          <text class="empty-desc">可能是菜品刚刚售罄了，回到菜单重新选几道喜欢的吧。</text>
+          <view class="btn btn-primary empty-action" bindtap="backToMenu">去菜单选菜</view>
+        </view>
+      </view>
+
+      <block wx:else>
+        <!-- 01 取餐点 -->
+        <view class="card block">
+          <view class="block-head">
+            <text class="block-no">01</text>
+            <text class="block-title serif">送到哪里</text>
+            <text class="block-sub">请选择一个取餐点</text>
+          </view>
+          <view
+            wx:for="{{spots}}"
+            wx:key="id"
+            class="spot-item {{spotId === item.id ? 'spot-active' : ''}}"
+            data-id="{{item.id}}"
+            bindtap="onSpotChange"
+          >
+            <view class="spot-radio">
+              <view class="spot-radio-dot" wx:if="{{spotId === item.id}}"></view>
+            </view>
+            <view class="spot-copy">
+              <text class="spot-name">{{item.name}}</text>
+              <text class="spot-address">{{item.address}}</text>
+            </view>
+            <text class="spot-check" wx:if="{{spotId === item.id}}">已选</text>
+          </view>
+          <view class="block-tip" wx:if="{{!spotId}}">还没有选择取餐点，请点选上面的位置。</view>
+        </view>
+
+        <!-- 02 取餐人 -->
+        <view class="card block">
+          <view class="block-head">
+            <text class="block-no">02</text>
+            <text class="block-title serif">取餐人</text>
+            <text class="block-sub">方便骑手送达时联系</text>
+          </view>
+          <view class="form-row">
+            <text class="form-label">姓名</text>
+            <input
+              class="form-input"
+              value="{{contactName}}"
+              maxlength="20"
+              placeholder="怎么称呼您"
+              placeholder-class="form-placeholder"
+              bindinput="onNameInput"
+            />
+          </view>
+          <view class="form-row">
+            <text class="form-label">手机号</text>
+            <input
+              class="form-input"
+              type="number"
+              value="{{contactPhone}}"
+              maxlength="11"
+              placeholder="11 位手机号"
+              placeholder-class="form-placeholder"
+              bindinput="onPhoneInput"
+            />
+          </view>
+          <view class="block-tip">骑手到达取餐点后会拨打这个号码，请确认填写正确。</view>
+        </view>
+
+        <!-- 03 订单明细 -->
+        <view class="card block">
+          <view class="block-head">
+            <text class="block-no">03</text>
+            <text class="block-title serif">订单明细</text>
+            <text class="block-sub">共 {{itemCount}} 份</text>
+          </view>
+          <view class="item-row" wx:for="{{entries}}" wx:key="dishId">
+            <image class="item-img" src="{{item.image}}" mode="aspectFill" />
+            <view class="item-info">
+              <text class="item-name">{{item.name}}</text>
+              <text class="item-unit">{{item.unitPriceText}} × {{item.quantity}}</text>
+            </view>
+            <text class="item-subtotal">{{item.subtotalText}}</text>
+          </view>
+          <view class="divider"></view>
+          <view class="fee-row">
+            <text>菜品小计</text>
+            <text>{{itemsTotalText}}</text>
+          </view>
+          <view class="fee-row">
+            <text>配送费</text>
+            <text>园区内免费</text>
+          </view>
+          <view class="fee-row fee-total">
+            <text class="fee-total-label">到点应付</text>
+            <text class="fee-total-num">{{totalText}}</text>
+          </view>
+          <view class="block-tip">金额以后端实时核价为准；提交订单时若菜品售罄或价格变化，会立即提示您。</view>
+        </view>
+
+        <!-- 04 备注 -->
+        <view class="card block">
+          <view class="block-head">
+            <text class="block-no">04</text>
+            <text class="block-title serif">备注</text>
+            <text class="block-sub">选填</text>
+          </view>
+          <textarea
+            class="remark-input"
+            value="{{remark}}"
+            maxlength="100"
+            auto-height="{{true}}"
+            placeholder="口味偏好、放餐位置等（100 字以内）"
+            placeholder-class="form-placeholder"
+            bindinput="onRemarkInput"
+          ></textarea>
+          <view class="remark-count">{{remarkLength}}/100</view>
+        </view>
+
+        <!-- 总份数超出限制 -->
+        <view class="limit-warning" wx:if="{{tooMany}}">
+          单笔订单最多可点 30 份，当前已选 {{itemCount}} 份。请返回菜单减少数量，或分两单下单。
+        </view>
+        <view class="safe-gap"></view>
+      </block>
+    </view>
+
+    <!-- 底部固定提交栏 -->
+    <view class="submit-bar" wx:if="{{!empty}}">
+      <view class="submit-total">
+        <text class="submit-label">到点应付</text>
+        <text class="submit-price">{{totalText}}</text>
+      </view>
+      <view
+        class="btn btn-primary submit-btn {{(submitting || tooMany) ? 'btn-disabled' : ''}}"
+        bindtap="submitOrder"
+      >
+        {{submitting ? '正在下单…' : '确认下单'}}
+      </view>
+    </view>
+  </block>
+</view>

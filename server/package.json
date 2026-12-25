@@ -1,0 +1,17 @@
+{
+  "name": "hujia-canteen-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "胡家食堂微信小程序后端：零第三方依赖的 Node.js HTTP + SQLite 服务。",
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "init-db": "node scripts/init-db.js",
+    "reset-db": "node scripts/reset-db.js",
+    "test": "node --test tests/api.test.js"
+  }
+}

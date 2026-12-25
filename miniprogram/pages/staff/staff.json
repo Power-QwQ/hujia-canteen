@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "员工专用",
+  "navigationStyle": "custom",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#F6F0E6",
+  "backgroundTextStyle": "dark"
+}

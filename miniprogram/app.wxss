@@ -1,0 +1,516 @@
+/*
+ * 全局基础样式与设计规范。
+ *
+ * 视觉关键词：暖米色纸张、柿子橙、深墨色、朱砂印章。
+ * 颜色、圆角、阴影在这里统一，页面样式只描述各自的布局。
+ */
+
+page {
+  background: #F8F1E6;
+  color: #2E241B;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+view,
+text,
+scroll-view,
+button,
+input,
+textarea,
+image,
+picker,
+map {
+  box-sizing: border-box;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+  text-align: center;
+}
+
+button::after {
+  border: none;
+}
+
+image {
+  display: block;
+}
+
+/* ---------- 文本与标题 ---------- */
+.serif {
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  font-size: 22rpx;
+  font-weight: 600;
+  letter-spacing: 5rpx;
+  color: #B44422;
+}
+
+.display-title {
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  font-size: 52rpx;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: 1rpx;
+  color: #2E241B;
+}
+
+.page-pad {
+  padding: 28rpx 28rpx 0;
+}
+
+.page-bottom {
+  padding-bottom: 72rpx;
+}
+
+.page-head {
+  margin-bottom: 28rpx;
+}
+
+.page-head-sub {
+  margin-top: 10rpx;
+  font-size: 25rpx;
+  color: #8A7A68;
+  line-height: 1.6;
+}
+
+.muted {
+  color: #8A7A68;
+}
+
+.tiny {
+  font-size: 22rpx;
+}
+
+.bold {
+  font-weight: 700;
+}
+
+.link {
+  color: #B44422;
+  font-weight: 600;
+}
+
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- 布局工具 ---------- */
+.row {
+  display: flex;
+  align-items: center;
+}
+
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.row-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-1 {
+  flex: 1;
+  min-width: 0;
+}
+
+.divider {
+  height: 1rpx;
+  background: #EFE3D3;
+  margin: 24rpx 0;
+}
+
+/* ---------- 卡片 ---------- */
+.card {
+  background: #FFFCF7;
+  border-radius: 30rpx;
+  border: 1rpx solid #F0E3D2;
+  box-shadow: 0 10rpx 30rpx rgba(91, 58, 29, 0.06);
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #2E241B;
+}
+
+.section-more {
+  font-size: 24rpx;
+  color: #B44422;
+  font-weight: 600;
+}
+
+/* ---------- 按钮 ---------- */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  padding: 0 40rpx;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  line-height: 1;
+  border: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.btn:active {
+  opacity: 0.86;
+  transform: scale(0.985);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #DC5C33 0%, #C4411F 100%);
+  color: #FFF9F0;
+  box-shadow: 0 12rpx 24rpx rgba(196, 65, 31, 0.24);
+}
+
+.btn-dark {
+  background: #2E241B;
+  color: #FFF9F0;
+  box-shadow: 0 12rpx 24rpx rgba(46, 36, 27, 0.2);
+}
+
+.btn-ghost {
+  background: #FFF7EC;
+  color: #B44422;
+  border: 1rpx solid #EFD4BC;
+  box-shadow: none;
+}
+
+.btn-soft {
+  background: #F3E9DA;
+  color: #544536;
+  box-shadow: none;
+}
+
+.btn-sm {
+  height: 64rpx;
+  padding: 0 28rpx;
+  border-radius: 32rpx;
+  font-size: 25rpx;
+}
+
+.btn-xs {
+  height: 56rpx;
+  padding: 0 22rpx;
+  border-radius: 28rpx;
+  font-size: 24rpx;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-disabled {
+  opacity: 0.5;
+  box-shadow: none;
+}
+
+/* ---------- 标签与状态色 ---------- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 40rpx;
+  padding: 0 16rpx;
+  border-radius: 20rpx;
+  background: #F3E9DA;
+  color: #7A5B3E;
+  font-size: 21rpx;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.tag-outline {
+  background: transparent;
+  border: 1rpx solid #E5D2BD;
+  color: #8A6A4A;
+}
+
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 48rpx;
+  padding: 0 20rpx;
+  border-radius: 24rpx;
+  font-size: 23rpx;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.tone-amber {
+  background: #FBEFD7;
+  color: #9C6212;
+}
+
+.tone-orange {
+  background: #FBE3D7;
+  color: #B44422;
+}
+
+.tone-blue {
+  background: #E2EFF5;
+  color: #28627F;
+}
+
+.tone-green {
+  background: #E3F0E5;
+  color: #3B6A4D;
+}
+
+.tone-ink {
+  background: #EFE7DB;
+  color: #4A3B2D;
+}
+
+.tone-grey {
+  background: #EEE9E2;
+  color: #7A6C5D;
+}
+
+.tone-gold-bg {
+  background: #F5E3C0;
+  color: #7A5320;
+}
+
+/* ---------- 印章方块 ---------- */
+.seal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 92rpx;
+  height: 92rpx;
+  flex-shrink: 0;
+  border-radius: 24rpx;
+  background: linear-gradient(145deg, #DA5A32, #C3401E);
+  color: #FFF8EC;
+  font-family: "Songti SC", "Noto Serif SC", "SimSun", serif;
+  font-size: 46rpx;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 8rpx 18rpx rgba(196, 65, 31, 0.22);
+}
+
+.seal-sm {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 18rpx;
+  font-size: 32rpx;
+  box-shadow: 0 6rpx 12rpx rgba(196, 65, 31, 0.18);
+}
+
+.seal-cream {
+  background: #FFF6E8;
+  color: #B44422;
+  box-shadow: none;
+}
+
+.seal-gold {
+  background: linear-gradient(145deg, #F0CE95, #DFB16C);
+  color: #4E3318;
+  box-shadow: none;
+}
+
+/* ---------- 价格 ---------- */
+.price {
+  color: #C84220;
+  font-weight: 700;
+  font-family: "DIN Alternate", "Helvetica Neue", "PingFang SC", sans-serif;
+  letter-spacing: -0.5rpx;
+}
+
+.price-big {
+  font-size: 46rpx;
+  line-height: 1;
+}
+
+.price-origin {
+  margin-left: 12rpx;
+  font-size: 23rpx;
+  color: #B4A594;
+  text-decoration: line-through;
+}
+
+.price-origin-plain {
+  margin-left: 12rpx;
+  font-size: 23rpx;
+  color: #B4A594;
+}
+
+/* ---------- 空状态 / 加载 / 错误 ---------- */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 88rpx 48rpx 72rpx;
+  text-align: center;
+}
+
+.empty-glyph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 132rpx;
+  height: 132rpx;
+  border-radius: 40rpx;
+  background: #F1E4D3;
+  color: #B08B69;
+  font-family: "Songti SC", "Noto Serif SC", "SimSun", serif;
+  font-size: 58rpx;
+  font-weight: 700;
+  margin-bottom: 28rpx;
+  transform: rotate(-4deg);
+}
+
+.empty-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #3B2F24;
+}
+
+.empty-desc {
+  margin-top: 12rpx;
+  font-size: 25rpx;
+  color: #8A7A68;
+  line-height: 1.7;
+}
+
+.empty-action {
+  margin-top: 36rpx;
+}
+
+.loading-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 140rpx 0 100rpx;
+}
+
+.loading-logo {
+  width: 104rpx;
+  height: 104rpx;
+  border-radius: 28rpx;
+  animation: breathe 1.2s ease-in-out infinite;
+}
+
+.loading-text {
+  margin-top: 24rpx;
+  font-size: 25rpx;
+  color: #9D8B78;
+  letter-spacing: 2rpx;
+}
+
+.error-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 90rpx 48rpx 76rpx;
+}
+
+.error-glyph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 34rpx;
+  background: #FBE3D7;
+  color: #B44422;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 50rpx;
+  font-weight: 700;
+  margin-bottom: 26rpx;
+}
+
+.error-title {
+  font-size: 31rpx;
+  font-weight: 700;
+}
+
+.error-desc {
+  margin-top: 12rpx;
+  font-size: 25rpx;
+  color: #8A7A68;
+  line-height: 1.7;
+}
+
+.error-action {
+  margin-top: 32rpx;
+  min-width: 240rpx;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #F0E6D8 25%, #F8F0E4 37%, #F0E6D8 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+  border-radius: 20rpx;
+}
+
+/* ---------- 动画 ---------- */
+.fade-up {
+  animation: rise 0.36s ease both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.92);
+    opacity: 0.72;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
